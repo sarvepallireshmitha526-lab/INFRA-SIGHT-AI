@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SolarFlow | Document Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: #071426;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .panel {
+            background: #10243d;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        h1, h2 {
+            color: #63b3ff;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #45617e;
+            background: #071426;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #1685df;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0866b3;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .success {
+            background: #164b39;
+        }
+
+        .error {
+            background: #632e35;
+        }
+
+        .document {
+            border: 1px solid #34516e;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #f5c66b;
+        }
+
+        .back {
+            color: #63b3ff;
+            text-decoration: none;
+        }
+
+        .review-form {
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid #34516e;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back" href="{{ url_for('solarflow') }}">
+        ← Back to SolarFlow
+    </a>
+
+    <h1>SolarFlow Document Management</h1>
+
+    <div class="panel">
+
+        <h2>Project Information</h2>
+
+        <p>
+            <strong>Project ID:</strong>
+            {{ project.project_id }}
+        </p>
+
+        <p>
+            <strong>Project Name:</strong>
+            {{ project.project_name }}
+        </p>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Upload Project Document</h2>
+
+        {% if success_message %}
+            <div class="message success">
+                {{ success_message }}
+            </div>
+        {% endif %}
+
+        {% if error_message %}
+            <div class="message error">
+                {{ error_message }}
+            </div>
+        {% endif %}
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <label>Document Type</label>
+
+            <select name="document_type" required>
+                <option value="">Select document type</option>
+                <option value="Land Ownership">Land Ownership</option>
+                <option value="Identity Proof">Identity Proof</option>
+                <option value="Project Proposal">Project Proposal</option>
+                <option value="Technical Report">Technical Report</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Select Document</label>
+
+            <input
+                type="file"
+                name="document_file"
+                accept=".pdf,.jpg,.jpeg,.png"
+                required
+            >
+
+            <p>
+                Allowed formats: PDF, JPG, JPEG, PNG.
+                Maximum size: 10 MB.
+            </p>
+
+            <button type="submit">
+                Upload Document
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Uploaded Documents</h2>
+
+        {% if documents %}
+
+            {% for document in documents %}
+
+                <div class="document">
+
+                    <h3>{{ document.document_name }}</h3>
+
+                    <p>
+                        <strong>Document ID:</strong>
+                        {{ document.document_id }}
+                    </p>
+
+                    <p>
+                        <strong>Type:</strong>
+                        {{ document.document_type }}
+                    </p>
+
+                    <p>
+                        <strong>Uploaded:</strong>
+                        {{ document.uploaded_at.strftime('%d-%m-%Y %H:%M') }}
+                    </p>
+
+                    <p class="status">
+                        Status: {{ document.verification_status }}
+                    </p>
+
+                    {% if document.reviewer_name %}
+                        <p>
+                            <strong>Reviewer:</strong>
+                            {{ document.reviewer_name }}
+                        </p>
+                    {% endif %}
+
+                    {% if document.verification_remarks %}
+                        <p>
+                            <strong>Remarks:</strong>
+                            {{ document.verification_remarks }}
+                        </p>
+                    {% endif %}
+
+                    <form
+                        class="review-form"
+                        method="POST"
+                        action="{{ url_for('review_document', document_id=document.document_id) }}"
+                    >
+
+                        <h3>Review Document</h3>
+
+                        <label>Reviewer Name</label>
+
+                        <input
+                            type="text"
+                            name="reviewer_name"
+                            maxlength="150"
+                            required
+                        >
+
+                        <label>Verification Status</label>
+
+                        <select
+                            name="verification_status"
+                            required
+                        >
+                            <option value="">Choose status</option>
+                            <option value="Verified">Verified</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+
+                        <label>Remarks</label>
+
+                        <textarea
+                            name="verification_remarks"
+                            rows="3"
+                        ></textarea>
+
+                        <button type="submit">
+                            Submit Review
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No documents uploaded yet.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

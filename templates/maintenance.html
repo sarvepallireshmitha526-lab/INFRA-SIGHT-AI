@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Maintenance | INFRA SIGHT AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .maintenance-container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .maintenance-container h1 {
+            margin-bottom: 10px;
+        }
+
+        .maintenance-container .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .maintenance-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font: inherit;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .form-actions button,
+        .form-actions a {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            background: #087f5b;
+            color: white;
+        }
+
+        .back-btn {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+        }
+
+        .success {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        @media (max-width: 650px) {
+            .maintenance-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width,
+            .form-actions {
+                grid-column: auto;
+            }
+
+            .maintenance-container {
+                margin: 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="maintenance-container">
+
+        <h1>Solar Operations & Maintenance</h1>
+        <p class="subtitle">
+            Record preventive, corrective, routine and emergency
+            maintenance activities for solar installations.
+        </p>
+
+        {% if success_message %}
+            <div class="message success">{{ success_message }}</div>
+        {% endif %}
+
+        {% if error_message %}
+            <div class="message error">{{ error_message }}</div>
+        {% endif %}
+
+        <form method="POST"
+              action="{{ url_for('solar_maintenance') }}"
+              class="maintenance-form">
+
+            <div class="form-group">
+                <label for="project_id">Solar Project *</label>
+                <select name="project_id" id="project_id" required>
+                    <option value="">Select Project</option>
+                    {% for project in projects %}
+                        <option value="{{ project.project_id }}">
+                            {{ project.project_id }} - {{ project.project_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="installation_id">Installation *</label>
+                <select name="installation_id" id="installation_id" required>
+                    <option value="">Select Installation</option>
+                    {% for installation in installations %}
+                        <option value="{{ installation.installation_id }}"
+                                data-project="{{ installation.project_id }}">
+                            Installation {{ installation.installation_id }}
+                            - Project {{ installation.project_id }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="maintenance_type">Maintenance Type *</label>
+                <select name="maintenance_type" id="maintenance_type" required>
+                    <option value="">Select Type</option>
+                    <option value="Preventive">Preventive</option>
+                    <option value="Corrective">Corrective</option>
+                    <option value="Emergency">Emergency</option>
+                    <option value="Routine">Routine</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="maintenance_date">Maintenance Date *</label>
+                <input type="date" name="maintenance_date"
+                       id="maintenance_date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="next_maintenance_date">Next Maintenance Date</label>
+                <input type="date" name="next_maintenance_date"
+                       id="next_maintenance_date">
+            </div>
+
+            <div class="form-group">
+                <label for="technician_name">Technician Name *</label>
+                <input type="text" name="technician_name"
+                       id="technician_name" maxlength="150" required>
+            </div>
+
+            <div class="form-group">
+                <label for="maintenance_cost">Maintenance Cost</label>
+                <input type="number" name="maintenance_cost"
+                       id="maintenance_cost" min="0" step="0.01"
+                       value="0">
+            </div>
+
+            <div class="form-group">
+                <label for="maintenance_status">Maintenance Status *</label>
+                <select name="maintenance_status"
+                        id="maintenance_status" required>
+                    <option value="Scheduled">Scheduled</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                    <option value="On Hold">On Hold</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="issue_description">Issue Description</label>
+                <textarea name="issue_description"
+                          id="issue_description"
+                          placeholder="Describe the issue or maintenance requirement..."></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="maintenance_actions">Maintenance Actions</label>
+                <textarea name="maintenance_actions"
+                          id="maintenance_actions"
+                          placeholder="Describe the work carried out..."></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="performance_observation">Performance Observation</label>
+                <textarea name="performance_observation"
+                          id="performance_observation"
+                          placeholder="Record observations about system performance..."></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="recorded_by">Recorded By *</label>
+                <input type="text" name="recorded_by"
+                       id="recorded_by" maxlength="150" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="submit-btn">
+                    Submit Maintenance Record
+                </button>
+
+                <a href="{{ url_for('home') }}" class="back-btn">
+                    Back to Home
+                </a>
+            </div>
+
+        </form>
+    </main>
+
+    <script>
+        const projectSelect = document.getElementById("project_id");
+        const installationSelect = document.getElementById("installation_id");
+
+        projectSelect.addEventListener("change", function () {
+            const selectedProject = this.value;
+
+            installationSelect.value = "";
+
+            Array.from(installationSelect.options).forEach(option => {
+                if (!option.value) return;
+
+                option.hidden =
+                    option.dataset.project !== selectedProject;
+            });
+        });
+    </script>
+
+</body>
+</html>

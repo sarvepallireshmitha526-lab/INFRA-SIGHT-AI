@@ -1,0 +1,301 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Inspection | INFRA SIGHT AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .inspection-container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 25px;
+        }
+
+        .inspection-header {
+            margin-bottom: 25px;
+        }
+
+        .inspection-header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .inspection-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .section-heading {
+            grid-column: 1 / -1;
+            margin: 12px 0 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .submit-button {
+            grid-column: 1 / -1;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            background: #1769aa;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background: #10558c;
+        }
+
+        .error-message {
+            color: #b42318;
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 650px) {
+            .inspection-form {
+                grid-template-columns: 1fr;
+            }
+
+            .inspection-container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="inspection-container">
+
+    <div class="inspection-header">
+        <h1>Solar Inspection Management</h1>
+        <p>
+            Record safety, equipment and structural inspections
+            for solar infrastructure installations.
+        </p>
+    </div>
+
+    <form method="POST"
+          action="{{ url_for('solar_inspection') }}"
+          class="inspection-form">
+
+        {% if error_message %}
+            <div class="error-message">
+                {{ error_message }}
+            </div>
+        {% endif %}
+
+        <h2 class="section-heading">Project Information</h2>
+
+        <div class="form-group">
+            <label for="project_id">Solar Project</label>
+            <select id="project_id" name="project_id" required>
+                <option value="">Select Project</option>
+
+                {% for project in projects %}
+                    <option value="{{ project.project_id }}">
+                        {{ project.project_name }}
+                        (ID: {{ project.project_id }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="installation_id">Installation Record</label>
+            <select id="installation_id"
+                    name="installation_id"
+                    required>
+                <option value="">Select Installation</option>
+
+                {% for installation in installations %}
+                    <option value="{{ installation.installation_id }}"
+                            data-project="{{ installation.project_id }}">
+                        Installation #{{ installation.installation_id }}
+                        - {{ installation.project_name }}
+                        ({{ installation.installation_status }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <h2 class="section-heading">Inspection Details</h2>
+
+        <div class="form-group">
+            <label for="inspection_date">Inspection Date</label>
+            <input type="date"
+                   id="inspection_date"
+                   name="inspection_date"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="inspector_name">Inspector Name</label>
+            <input type="text"
+                   id="inspector_name"
+                   name="inspector_name"
+                   maxlength="150"
+                   placeholder="Enter inspector name"
+                   required>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="inspection_type">Inspection Type</label>
+            <select id="inspection_type"
+                    name="inspection_type"
+                    required>
+                <option value="">Select Inspection Type</option>
+                <option value="Initial Inspection">Initial Inspection</option>
+                <option value="Progress Inspection">Progress Inspection</option>
+                <option value="Safety Inspection">Safety Inspection</option>
+                <option value="Final Inspection">Final Inspection</option>
+            </select>
+        </div>
+
+        <h2 class="section-heading">Inspection Checklist</h2>
+
+        <div class="form-group">
+            <label for="safety_check">Safety Check</label>
+            <select id="safety_check" name="safety_check" required>
+                <option value="">Select Result</option>
+                <option value="Passed">Passed</option>
+                <option value="Failed">Failed</option>
+                <option value="Needs Review">Needs Review</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="equipment_check">Equipment Check</label>
+            <select id="equipment_check"
+                    name="equipment_check"
+                    required>
+                <option value="">Select Result</option>
+                <option value="Passed">Passed</option>
+                <option value="Failed">Failed</option>
+                <option value="Needs Review">Needs Review</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="structural_check">Structural Check</label>
+            <select id="structural_check"
+                    name="structural_check"
+                    required>
+                <option value="">Select Result</option>
+                <option value="Passed">Passed</option>
+                <option value="Failed">Failed</option>
+                <option value="Needs Review">Needs Review</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="inspection_result">Overall Inspection Result</label>
+            <select id="inspection_result"
+                    name="inspection_result"
+                    required>
+                <option value="">Select Overall Result</option>
+                <option value="Passed">Passed</option>
+                <option value="Failed">Failed</option>
+                <option value="Needs Review">Needs Review</option>
+            </select>
+        </div>
+
+        <h2 class="section-heading">Inspection Report</h2>
+
+        <div class="form-group full-width">
+            <label for="inspection_remarks">Inspection Remarks</label>
+            <textarea id="inspection_remarks"
+                      name="inspection_remarks"
+                      placeholder="Enter inspection observations..."></textarea>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="corrective_actions">Corrective Actions</label>
+            <textarea id="corrective_actions"
+                      name="corrective_actions"
+                      placeholder="Enter required corrective actions..."></textarea>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="next_inspection_date">
+                Next Inspection Date (Optional)
+            </label>
+            <input type="date"
+                   id="next_inspection_date"
+                   name="next_inspection_date">
+        </div>
+
+        <button type="submit" class="submit-button">
+            Submit Inspection Record
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+    const projectSelect = document.getElementById("project_id");
+    const installationSelect =
+        document.getElementById("installation_id");
+
+    projectSelect.addEventListener("change", function () {
+
+        const selectedProject = this.value;
+
+        installationSelect.value = "";
+
+        Array.from(installationSelect.options).forEach(option => {
+
+            if (option.value === "") {
+                option.hidden = false;
+                return;
+            }
+
+            option.hidden =
+                option.dataset.project !== selectedProject;
+        });
+
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Maintenance History | INFRA SIGHT AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .history-container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 25px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+            overflow-x: auto;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #087f5b;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f7f9fa;
+        }
+
+        .status {
+            font-weight: 600;
+        }
+
+        .empty-message {
+            padding: 25px;
+            text-align: center;
+            color: #666;
+            background: #f7f9fa;
+            border-radius: 8px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 18px;
+            background: #e9ecef;
+            color: #333;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="history-container">
+
+    <h1>Solar Maintenance History</h1>
+
+    <p class="subtitle">
+        View preventive, corrective, routine and emergency
+        maintenance records for solar installations.
+    </p>
+
+    {% if error_message %}
+        <div class="message error">
+            {{ error_message }}
+        </div>
+    {% endif %}
+
+    {% if maintenance_records %}
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Project</th>
+                        <th>District</th>
+                        <th>Installation ID</th>
+                        <th>Maintenance Type</th>
+                        <th>Maintenance Date</th>
+                        <th>Next Date</th>
+                        <th>Technician</th>
+                        <th>Cost</th>
+                        <th>Status</th>
+                        <th>Issue Description</th>
+                        <th>Maintenance Actions</th>
+                        <th>Performance Observation</th>
+                        <th>Recorded By</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in maintenance_records %}
+
+                        <tr>
+                            <td>{{ record.maintenance_id }}</td>
+
+                            <td>
+                                {{ record.project_name }}
+                                ({{ record.project_id }})
+                            </td>
+
+                            <td>{{ record.district }}</td>
+
+                            <td>{{ record.installation_id }}</td>
+
+                            <td>{{ record.maintenance_type }}</td>
+
+                            <td>{{ record.maintenance_date }}</td>
+
+                            <td>
+                                {{ record.next_maintenance_date or "Not scheduled" }}
+                            </td>
+
+                            <td>{{ record.technician_name }}</td>
+
+                            <td>{{ record.maintenance_cost }}</td>
+
+                            <td class="status">
+                                {{ record.maintenance_status }}
+                            </td>
+
+                            <td>
+                                {{ record.issue_description or "—" }}
+                            </td>
+
+                            <td>
+                                {{ record.maintenance_actions or "—" }}
+                            </td>
+
+                            <td>
+                                {{ record.performance_observation or "—" }}
+                            </td>
+
+                            <td>{{ record.recorded_by }}</td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-message">
+            No maintenance records are available yet.
+        </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('home') }}" class="back-btn">
+        Back to Home
+    </a>
+
+</main>
+
+</body>
+</html>

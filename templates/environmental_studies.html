@@ -1,0 +1,553 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Environmental Studies | INFRA SIGHT AI</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px 30px 30px 260px;
+            background: #081426;
+            color: #e8eef8;
+            font-family: Arial, sans-serif;
+        }
+
+        a {
+            color: #70c5ff;
+            text-decoration: none;
+        }
+
+        .header { margin-bottom: 25px; }
+
+        .header h1 { color: #70c5ff; }
+
+        .intro {
+            color: #b9c7d9;
+            line-height: 1.7;
+            max-width: 850px;
+        }
+
+        .notice {
+            background: #172b43;
+            border-left: 4px solid #e5b84b;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 22px 0;
+            line-height: 1.6;
+        }
+
+        .study-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .card, .section {
+            background: #111f35;
+            border: 1px solid #263b58;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .card h2, .section h2 { color: #70c5ff; }
+
+        .card p, .section p, .section li {
+            color: #b9c7d9;
+            line-height: 1.7;
+        }
+
+        .status {
+            display: inline-block;
+            background: #493d20;
+            color: #f5d47d;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .section { margin-bottom: 22px; }
+
+        .section ul, .section ol { padding-left: 22px; }
+
+        .footer {
+            color: #8294ac;
+            margin-top: 30px;
+            font-size: 13px;
+        }
+
+        /* MAIN PLATFORM SIDEBAR */
+
+        .main-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 230px;
+            height: 100vh;
+            padding: 28px 18px;
+            background: #0c1b30;
+            border-right: 1px solid #263c59;
+            z-index: 1000;
+        }
+
+        .sidebar-brand {
+            color: #80d3ff;
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-subtitle {
+            color: #8193aa;
+            font-size: 11px;
+            margin-bottom: 32px;
+        }
+
+        .sidebar-label {
+            color: #7188a4;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            margin: 20px 10px 12px;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 12px 13px;
+            margin-bottom: 7px;
+            color: #b7c7dc;
+            border-radius: 7px;
+            font-size: 13px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: #173b59;
+            color: #80d3ff;
+        }
+
+        /* NDVI RESEARCH MODULE */
+
+        .research-heading {
+            color: #70c5ff;
+            margin-bottom: 8px;
+        }
+
+        .research-subtitle {
+            color: #9fb1c8;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .research-status {
+            display: inline-block;
+            background: #173e38;
+            color: #82e0b5;
+            border: 1px solid #286b58;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .ndvi-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            margin: 20px 0;
+        }
+
+        .metric {
+            background: #0b1a2d;
+            border: 1px solid #263b58;
+            padding: 17px;
+            border-radius: 10px;
+        }
+
+        .metric-label {
+            color: #8da2bd;
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .metric-value {
+            color: #80d3ff;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .ndvi-table-wrapper {
+            overflow-x: auto;
+            margin: 18px 0;
+        }
+
+        .ndvi-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 350px;
+        }
+
+        .ndvi-table th,
+        .ndvi-table td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #263b58;
+        }
+
+        .ndvi-table th {
+            color: #80d3ff;
+            background: #0b1a2d;
+            font-size: 13px;
+        }
+
+        .ndvi-table td {
+            color: #c3d0e0;
+            font-size: 14px;
+        }
+
+        .ndvi-table tr:hover {
+            background: #172b43;
+        }
+
+        .research-note {
+            background: #172b43;
+            border-left: 4px solid #70c5ff;
+            border-radius: 7px;
+            padding: 15px;
+            color: #b9c7d9;
+            line-height: 1.7;
+            margin-top: 18px;
+        }
+
+        .limitation-note {
+            background: #332b1d;
+            border-left: 4px solid #e5b84b;
+            border-radius: 7px;
+            padding: 15px;
+            color: #e5d4ad;
+            line-height: 1.7;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 800px) {
+            .main-sidebar {
+                position: relative;
+                width: auto;
+                height: auto;
+                padding: 18px;
+            }
+
+            .sidebar-subtitle {
+                margin-bottom: 15px;
+            }
+
+            .sidebar-label {
+                margin-top: 10px;
+            }
+
+            .sidebar-link {
+                display: inline-block;
+                margin: 3px;
+            }
+
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="main-sidebar" aria-label="Main navigation">
+    <div class="sidebar-brand">INFRA SIGHT AI</div>
+    <div class="sidebar-subtitle">Solar Infrastructure Intelligence</div>
+
+    <div class="sidebar-label">MAIN PLATFORM</div>
+
+    <a href="{{ url_for('home') }}" class="sidebar-link">⌂ Dashboard</a>
+    <a href="{{ url_for('solarflow') }}" class="sidebar-link">☀ SolarFlow</a>
+    <a href="{{ url_for('solar_impact') }}" class="sidebar-link">◈ Solar Impact</a>
+    <a href="{{ url_for('research_locations') }}" class="sidebar-link">⌖ Research Locations</a>
+    <a href="{{ url_for('environmental_studies') }}"
+       class="sidebar-link active"
+       aria-current="page">♧ Environmental Studies</a>
+</nav>
+
+<main>
+
+    <div class="header">
+        <a href="{{ url_for('home') }}">← Back to INFRA SIGHT AI</a>
+
+        <h1>Environmental Studies</h1>
+
+        <p class="intro">
+            An environmental research module for understanding the relationship
+            between solar infrastructure, land use, vegetation and regional
+            environmental conditions through satellite observations and
+            geospatial analysis.
+        </p>
+    </div>
+
+    <div class="notice">
+        <strong>Research status:</strong>
+        A preliminary Sentinel-2 NDVI practical analysis has been documented
+        for Mahabubnagar Rural, Telangana. Further satellite data processing,
+        validation and integration are still in progress.
+    </div>
+
+    <!-- NDVI RESEARCH RECORD -->
+
+    <section class="section">
+
+        <span class="research-status">
+            Preliminary Research Record
+        </span>
+
+        <h2 class="research-heading">
+            NDVI Practical Exercise 01
+        </h2>
+
+        <p class="research-subtitle">
+            Satellite-Based Vegetation Greenness Analysis
+        </p>
+
+        <p>
+            This preliminary study explores vegetation greenness within a
+            selected area around Mahabubnagar Rural, Telangana, using
+            Sentinel-2 Level-2A satellite imagery through Copernicus Browser.
+        </p>
+
+        <div class="ndvi-metrics">
+
+            <div class="metric">
+                <div class="metric-label">Selected Study Area</div>
+                <div class="metric-value">9.31 km²</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Satellite</div>
+                <div class="metric-value">Sentinel-2</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Image Date</div>
+                <div class="metric-value">08 Dec 2026</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Vegetation Index</div>
+                <div class="metric-value">NDVI</div>
+            </div>
+
+        </div>
+
+        <h2>Study Area Information</h2>
+
+        <ul>
+            <li><strong>Location:</strong> Mahabubnagar Rural, Telangana, India</li>
+            <li><strong>Latitude:</strong> 16.74220</li>
+            <li><strong>Longitude:</strong> 77.97920</li>
+            <li><strong>Satellite product:</strong> Sentinel-2 Level-2A</li>
+            <li><strong>Study area:</strong> 9.31 km²</li>
+            <li><strong>Platform:</strong> Copernicus Data Space Browser</li>
+        </ul>
+
+        <h2>NDVI Calculation</h2>
+
+        <p>
+            The Normalized Difference Vegetation Index (NDVI) uses
+            near-infrared and red spectral reflectance to examine
+            vegetation greenness.
+        </p>
+
+        <div class="research-note">
+            <strong>NDVI formula:</strong>
+            <br><br>
+            NDVI = (NIR - Red) / (NIR + Red)
+            <br><br>
+            Band B08 = Near Infrared (NIR)
+            <br>
+            Band B04 = Red
+        </div>
+
+        <h2>Observed Histogram Readings</h2>
+
+        <p>
+            The following values were manually recorded from selected
+            histogram tooltips during the Copernicus Browser exercise.
+        </p>
+
+        <div class="ndvi-table-wrapper">
+            <table class="ndvi-table">
+                <thead>
+                    <tr>
+                        <th>Sample</th>
+                        <th>NDVI Value</th>
+                        <th>Frequency</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>01</td>
+                        <td>0.111</td>
+                        <td>27</td>
+                    </tr>
+
+                    <tr>
+                        <td>02</td>
+                        <td>0.128</td>
+                        <td>26</td>
+                    </tr>
+
+                    <tr>
+                        <td>03</td>
+                        <td>0.142</td>
+                        <td>37</td>
+                    </tr>
+
+                    <tr>
+                        <td>04</td>
+                        <td>0.241</td>
+                        <td>25</td>
+                    </tr>
+
+                    <tr>
+                        <td>05</td>
+                        <td>0.856</td>
+                        <td>2</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Preliminary Observations</h2>
+
+        <ul>
+            <li>
+                The recorded values show variation in vegetation greenness
+                across the selected histogram bins.
+            </li>
+
+            <li>
+                Values around 0.111 to 0.142 indicate relatively weak
+                vegetation greenness.
+            </li>
+
+            <li>
+                The value 0.241 represents a higher positive NDVI
+                observation than the lower recorded values.
+            </li>
+
+            <li>
+                The value 0.856 is a high positive NDVI observation,
+                with a reported histogram frequency of 2.
+            </li>
+        </ul>
+
+        <div class="limitation-note">
+            <strong>Research limitations:</strong>
+            <br>
+            These five values are selected histogram observations,
+            not the complete pixel distribution or the mean NDVI
+            of the study area. The frequencies are reported tooltip
+            values, not a complete pixel count. The displayed histogram
+            axis and the 0.856 tooltip reading should also be verified
+            using the full raster data.
+            <br><br>
+            No final vegetation classification, land-cover conclusion
+            or environmental impact score is established from these
+            observations alone.
+        </div>
+
+        <div class="research-note">
+            <strong>Next research activities:</strong>
+
+            <ul>
+                <li>Obtain the complete NDVI raster.</li>
+                <li>Calculate validated minimum, maximum and mean NDVI.</li>
+                <li>Examine vegetation patterns across the study area.</li>
+                <li>Compare imagery from multiple dates.</li>
+                <li>Investigate land-use patterns around solar infrastructure.</li>
+            </ul>
+        </div>
+
+    </section>
+
+    <!-- EXISTING RESEARCH AREAS -->
+
+    <h2>Environmental Research Areas</h2>
+
+    <div class="study-grid">
+        {% for study in study_areas %}
+        <article class="card">
+            <h2>{{ study.name }}</h2>
+            <p>{{ study.description }}</p>
+            <p><strong>Research objective:</strong> {{ study.objective }}</p>
+            <span class="status">{{ study.status }}</span>
+        </article>
+        {% endfor %}
+    </div>
+
+    <section class="section">
+        <h2>Earth Observation Data Sources</h2>
+
+        <p>
+            The following datasets are potential sources for future
+            environmental analysis. They are listed as planned integrations,
+            not as datasets already processed by this application.
+        </p>
+
+        <ul>
+            <li><strong>Sentinel-2:</strong> Optical satellite imagery for land cover and vegetation studies.</li>
+            <li><strong>Landsat:</strong> Historical satellite imagery for examining land-use changes.</li>
+            <li><strong>Copernicus DEM:</strong> Elevation information for terrain and regional studies.</li>
+            <li><strong>MODIS:</strong> Broad-scale vegetation and land-surface monitoring products.</li>
+        </ul>
+    </section>
+
+    <section class="section">
+        <h2>Research Methodology</h2>
+
+        <ol>
+            <li>Define the geographical study area.</li>
+            <li>Identify and obtain suitable satellite datasets.</li>
+            <li>Pre-process imagery and check data quality.</li>
+            <li>Study land-use and vegetation indicators.</li>
+            <li>Compare observations across suitable dates.</li>
+            <li>Document findings, limitations and research conclusions.</li>
+        </ol>
+    </section>
+
+    <section class="section">
+        <h2>Environmental Indicators</h2>
+
+        <ul>
+            <li>Land Use and Land Cover (LULC)</li>
+            <li>Vegetation condition and NDVI</li>
+            <li>Surface temperature, where suitable data is available</li>
+            <li>Terrain and elevation</li>
+            <li>Changes in land cover over time</li>
+        </ul>
+
+        <p>
+            These indicators will be developed through suitable datasets
+            and validated analytical methods.
+        </p>
+    </section>
+
+    <div class="footer">
+        INFRA SIGHT AI | Solar Infrastructure & Environmental Intelligence
+    </div>
+
+</main>
+
+</body>
+</html>

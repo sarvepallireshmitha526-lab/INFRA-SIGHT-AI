@@ -1,0 +1,596 @@
+﻿/* =========================================
+   INFRA SIGHT AI - MAIN DASHBOARD
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #081426;
+    --sidebar: #0b1930;
+    --surface: #10213b;
+    --surface-light: #142a49;
+    --border: rgba(120, 170, 220, 0.16);
+    --blue: #55baff;
+    --blue-light: #8bd5ff;
+    --text: #e8eef8;
+    --muted: #91a5bd;
+    --green: #4adea5;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* MAIN LAYOUT */
+
+.app-container {
+    min-height: 100vh;
+    background: var(--background);
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    padding: 28px 18px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+.main-content {
+    min-height: 100vh;
+    margin-left: 250px;
+    padding: 28px 38px 45px;
+    max-width: 1700px;
+}
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px 32px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1788dc, #55c5ff);
+    display: grid;
+    place-items: center;
+    color: #06172b;
+    font-weight: 800;
+    font-size: 17px;
+    box-shadow: 0 5px 20px rgba(55, 170, 255, 0.22);
+}
+
+.brand h2 {
+    color: var(--text);
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    color: var(--blue);
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    font-weight: bold;
+}
+
+.nav-heading {
+    padding: 12px 10px;
+    color: #617b99;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.7px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-link {
+    display: block;
+    padding: 12px 13px;
+    border-radius: 9px;
+    color: #a8bad0;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(64, 166, 239, 0.15);
+    color: var(--blue-light);
+}
+
+.nav-link.active {
+    border-left: 3px solid var(--blue);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 15px 10px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* TOP BAR */
+
+.topbar {
+    min-height: 55px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.profile-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #173b61;
+    color: var(--blue-light);
+    font-weight: bold;
+}
+
+.date-panel,
+.demo-tag {
+    padding: 8px 13px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.system-indicator,
+.workspace-status {
+    color: var(--green);
+    font-size: 11px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px rgba(74, 222, 165, 0.5);
+}
+
+/* HERO SECTION */
+
+.hero {
+    position: relative;
+    min-height: 280px;
+    padding: 38px 42px;
+    margin-bottom: 38px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: linear-gradient(115deg, #102a49, #12385b 65%, #10466b);
+    border: 1px solid rgba(93, 183, 255, 0.22);
+    border-radius: 17px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 590px;
+}
+
+.hero-label,
+.eyebrow {
+    color: var(--blue-light);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero-content h2 {
+    margin: 13px 0;
+    color: #ffffff;
+    font-size: clamp(27px, 3vw, 39px);
+    line-height: 1.2;
+}
+
+.hero-content p {
+    max-width: 510px;
+    margin-bottom: 24px;
+    color: #c0d4e8;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.primary-button {
+    display: inline-block;
+    padding: 11px 19px;
+    border-radius: 8px;
+    background: linear-gradient(120deg, #42a9ef, #70caff);
+    color: #06172b;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 22px rgba(66, 169, 239, 0.25);
+}
+
+/* SOLAR ORBIT GRAPHIC */
+
+.hero-graphic {
+    position: relative;
+    width: 230px;
+    height: 220px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+}
+
+.orbit {
+    position: absolute;
+    border: 1px solid rgba(126, 206, 255, 0.42);
+    border-radius: 50%;
+}
+
+.orbit-one {
+    width: 135px;
+    height: 135px;
+}
+
+.orbit-two {
+    width: 205px;
+    height: 205px;
+}
+
+.planet {
+    width: 67px;
+    height: 67px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 195, 92, 0.16);
+    font-size: 38px;
+    box-shadow: 0 0 35px rgba(255, 187, 75, 0.22);
+}
+
+.orbit-label {
+    position: absolute;
+    bottom: -2px;
+    color: var(--blue-light);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* SECTIONS */
+
+.section {
+    margin-bottom: 38px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2,
+.secondary-heading {
+    margin-top: 4px;
+    color: var(--text);
+    font-size: 22px;
+}
+
+.section-tag {
+    padding: 6px 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--blue-light);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* MODULE CARDS */
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+}
+
+.module-card {
+    min-width: 0;
+    padding: 23px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: 0.2s ease;
+}
+
+.module-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(85, 186, 255, 0.48);
+    background: var(--surface-light);
+}
+
+.module-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.module-number {
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.4px;
+}
+
+.module-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(75, 174, 244, 0.13);
+    color: var(--blue-light);
+    font-size: 20px;
+}
+
+.module-card h3 {
+    margin-bottom: 7px;
+    color: #f1f6ff;
+    font-size: 20px;
+}
+
+.module-description {
+    margin-bottom: 17px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.module-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.module-features span {
+    padding: 5px 9px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.025);
+    color: #b8cce1;
+    font-size: 10px;
+}
+
+.module-link {
+    display: inline-block;
+    color: var(--blue-light);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.module-link:hover {
+    color: white;
+}
+
+.solarflow {
+    border-top: 3px solid #45b5ff;
+}
+
+.solarimpact {
+    border-top: 3px solid #42d5ae;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.stat-card {
+    padding: 19px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stat-card h3,
+.stat-card strong {
+    display: block;
+    margin-top: 8px;
+    color: var(--blue-light);
+    font-size: 25px;
+}
+
+/* LOCATION AND ENVIRONMENT */
+
+.location-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.location-card {
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.location-card h3 {
+    color: var(--text);
+    font-size: 15px;
+}
+
+.location-card p {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.location-pin {
+    color: var(--blue);
+    margin-right: 7px;
+}
+
+.environment-section {
+    padding: 23px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.environment-section h2 {
+    margin-bottom: 12px;
+    color: var(--blue-light);
+}
+
+.environment-section p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1050px) {
+    .main-content {
+        padding: 25px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-graphic {
+        width: 190px;
+    }
+}
+
+@media (max-width: 760px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 15px;
+    }
+
+    .brand {
+        padding-bottom: 12px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .nav-link {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .hero {
+        padding: 27px;
+    }
+
+    .hero-graphic {
+        display: none;
+    }
+
+    .module-grid,
+    .location-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 450px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hero-content h2 {
+        font-size: 27px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+}

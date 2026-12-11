@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Assessment Report {{ assessment.assessment_id }} | INFRA SIGHT AI
+    </title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #081426;
+            color: #eaf2ff;
+        }
+
+        .report {
+            max-width: 950px;
+            margin: auto;
+            background: #10223b;
+            border: 1px solid #29415e;
+            border-radius: 14px;
+            padding: 35px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #29415e;
+            padding-bottom: 22px;
+            margin-bottom: 25px;
+        }
+
+        .brand {
+            color: #55b8ff;
+            font-size: 26px;
+            font-weight: bold;
+            margin: 0 0 8px;
+        }
+
+        .subtitle {
+            color: #a9bad0;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .report-id {
+            background: #173958;
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: #8bd2ff;
+            font-weight: bold;
+        }
+
+        h2 {
+            color: #55b8ff;
+            font-size: 19px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .detail {
+            background: #142b48;
+            padding: 14px;
+            border-radius: 8px;
+            min-width: 0;
+        }
+
+        .detail-label {
+            color: #91a9c4;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 7px;
+        }
+
+        .detail-value {
+            color: #f0f6ff;
+            font-size: 15px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #173958;
+            border-left: 5px solid #55b8ff;
+        }
+
+        .result-label {
+            color: #a9bad0;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .result-value {
+            color: #8bd2ff;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .remarks {
+            background: #142b48;
+            padding: 18px;
+            border-radius: 8px;
+            line-height: 1.7;
+            color: #d9e7f7;
+            overflow-wrap: anywhere;
+        }
+
+        .footer {
+            margin-top: 35px;
+            padding-top: 18px;
+            border-top: 1px solid #29415e;
+            color: #91a9c4;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .actions {
+            max-width: 950px;
+            margin: 20px auto 0;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .actions a,
+        .actions button {
+            border: none;
+            border-radius: 7px;
+            padding: 12px 18px;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .back {
+            background: #1769aa;
+            color: white;
+        }
+
+        .print {
+            background: #087f75;
+            color: white;
+        }
+
+        .actions a:hover,
+        .actions button:hover {
+            opacity: 0.85;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .report {
+                padding: 20px;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .brand {
+                font-size: 22px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: #111;
+                padding: 0;
+            }
+
+            .report {
+                max-width: 100%;
+                border: none;
+                border-radius: 0;
+                background: white;
+                color: #111;
+                padding: 15px;
+            }
+
+            .brand,
+            h2 {
+                color: #125b91;
+            }
+
+            .subtitle,
+            .detail-label,
+            .footer,
+            .result-label {
+                color: #555;
+            }
+
+            .detail,
+            .remarks {
+                background: #f1f5f9;
+                color: #111;
+                break-inside: avoid;
+            }
+
+            .detail-value,
+            .remarks {
+                color: #111;
+            }
+
+            .result {
+                background: #eef6fc;
+                border-left-color: #125b91;
+                break-inside: avoid;
+            }
+
+            .result-value {
+                color: #125b91;
+            }
+
+            .report-id {
+                background: #eef6fc;
+                color: #125b91;
+            }
+
+            .actions {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="report">
+
+    <div class="header">
+
+        <div>
+            <p class="brand">INFRA SIGHT AI</p>
+
+            <p class="subtitle">
+                SolarFlow – Technical Feasibility Assessment
+                <br>
+                Solar Infrastructure Management Report
+            </p>
+        </div>
+
+        <div class="report-id">
+            Report ID: {{ assessment.assessment_id }}
+        </div>
+
+    </div>
+
+
+    <!-- PROJECT INFORMATION -->
+
+    <h2>1. Project Information</h2>
+
+    <div class="details">
+
+        <div class="detail">
+            <div class="detail-label">Project ID</div>
+            <div class="detail-value">
+                {{ assessment.project_id }}
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-label">Project Name</div>
+            <div class="detail-value">
+                {{ assessment.project_name }}
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-label">Applicant Name</div>
+            <div class="detail-value">
+                {{ assessment.applicant_name }}
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-label">Project Type</div>
+            <div class="detail-value">
+                {{ assessment.project_type }}
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-label">State</div>
+            <div class="detail-value">
+                {{ assessment.state }}
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-label">District</div>
+            <div class="detail-value">
+                {{ assessment.district }}
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-label">Project Location</div>
+            <div class="detail-value">
+                {{ assessment.location }}
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-label">Installed Capacity (MW)</div>
+            <div class="detail-value">
+                {{ assessment.capacity_mw }}
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-label">Application Status</div>
+            <div class="detail-value">
+                {{ assessment.application_status }}
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-label">Application Date</div>
+            <div class="detail-value">
+                {{ assessment.created_at.strftime('%d-%m-%Y %H:%M') if assessment.created_at else '-' }}
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- SITE ASSESSMENT -->
+
+    <h2>2. Site Feasibility Assessment</h2>
+
+    <div class="details">
+
+        <div class="detail">
+            <div class="detail-label">Available Land Area</div>
+            <div class="detail-value">
+                {{ assessment.available_area_acres }} Acres
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-label">Site Suitability</div>
+            <div class="detail-value">
+                {{ assessment.site_suitability }}
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-label">Shading Level</div>
+            <div class="detail-value">
+                {{ assessment.shading_level }}
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-label">Site Condition</div>
+            <div class="detail-value">
+                {{ assessment.site_condition }}
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ENERGY ESTIMATION -->
+
+    <h2>3. Energy Estimation</h2>
+
+    <div class="details">
+
+        <div class="detail">
+            <div class="detail-label">
+                Estimated Generation
+            </div>
+            <div class="detail-value">
+                {{ assessment.estimated_generation_mwh }} MWh
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ASSESSMENT RESULT -->
+
+    <div class="result">
+
+        <div class="result-label">
+            TECHNICAL ASSESSMENT DECISION
+        </div>
+
+        <div class="result-value">
+            {{ assessment.assessment_status }}
+        </div>
+
+    </div>
+
+
+    <!-- ASSESSOR INFORMATION -->
+
+    <h2>4. Assessment Information</h2>
+
+    <div class="details">
+
+        <div class="detail">
+            <div class="detail-label">Assessment ID</div>
+            <div class="detail-value">
+                {{ assessment.assessment_id }}
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-label">Assessor Name</div>
+            <div class="detail-value">
+                {{ assessment.assessor_name }}
+            </div>
+        </div>
+
+        <div class="detail">
+            <div class="detail-label">Assessment Date</div>
+            <div class="detail-value">
+                {{ assessment.assessed_at.strftime('%d-%m-%Y %H:%M') if assessment.assessed_at else '-' }}
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- REMARKS -->
+
+    <h2>5. Assessment Remarks</h2>
+
+    <div class="remarks">
+        {{ assessment.assessment_remarks or 'No additional remarks were recorded.' }}
+    </div>
+
+
+    <!-- PROJECT DESCRIPTION -->
+
+    <h2>6. Project Description</h2>
+
+    <div class="remarks">
+        {{ assessment.description or 'No project description was provided.' }}
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        <strong>INFRA SIGHT AI | SolarFlow</strong>
+
+        <br>
+
+        This report presents information entered into the
+        INFRA SIGHT AI technical feasibility assessment system.
+
+        <br>
+
+        The site ratings and estimated generation shown here
+        are recorded assessment inputs. They are not independent
+        engineering certification or a guarantee of actual
+        energy production.
+
+        <br><br>
+
+        Generated from the project's stored assessment record.
+
+    </div>
+
+</div>
+
+
+<div class="actions">
+
+    <a
+        class="back"
+        href="{{ url_for('feasibility_history') }}"
+    >
+        Back to Assessment History
+    </a>
+
+    <button
+        class="print"
+        type="button"
+        onclick="window.print()"
+    >
+        Print / Save as PDF
+    </button>
+
+</div>
+
+</body>
+</html>

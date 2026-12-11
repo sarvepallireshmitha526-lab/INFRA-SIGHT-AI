@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Solar Inspection History | INFRA SIGHT AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .history-container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 25px;
+        }
+
+        .history-header {
+            margin-bottom: 25px;
+        }
+
+        .history-header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1000px;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+        }
+
+        th {
+            background: #173b5e;
+            color: white;
+            white-space: nowrap;
+        }
+
+        tr:hover {
+            background: #f3f7fb;
+        }
+
+        .result {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .passed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .failed {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .review {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .empty-message {
+            padding: 25px;
+            background: #f3f7fb;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .error-message {
+            padding: 12px;
+            background: #fee2e2;
+            color: #991b1b;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .remarks {
+            min-width: 180px;
+            max-width: 260px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #1769aa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="history-container">
+
+    <div class="history-header">
+        <h1>Solar Inspection History</h1>
+
+        <p>
+            Review recorded inspections, checklist results
+            and corrective actions for solar installations.
+        </p>
+    </div>
+
+    {% if error_message %}
+        <div class="error-message">
+            {{ error_message }}
+        </div>
+    {% endif %}
+
+    {% if inspections %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Inspection ID</th>
+                        <th>Project</th>
+                        <th>Installation ID</th>
+                        <th>Inspection Date</th>
+                        <th>Inspector</th>
+                        <th>Inspection Type</th>
+                        <th>Safety</th>
+                        <th>Equipment</th>
+                        <th>Structural</th>
+                        <th>Overall Result</th>
+                        <th>Remarks</th>
+                        <th>Corrective Actions</th>
+                        <th>Next Inspection</th>
+                        <th>Recorded At</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for inspection in inspections %}
+
+                        <tr>
+
+                            <td>
+                                {{ inspection.inspection_id }}
+                            </td>
+
+                            <td>
+                                {{ inspection.project_name }}
+                            </td>
+
+                            <td>
+                                {{ inspection.installation_id }}
+                            </td>
+
+                            <td>
+                                {{ inspection.inspection_date }}
+                            </td>
+
+                            <td>
+                                {{ inspection.inspector_name }}
+                            </td>
+
+                            <td>
+                                {{ inspection.inspection_type }}
+                            </td>
+
+                            <td>
+                                <span class="result
+                                {% if inspection.safety_check == 'Passed' %}
+                                    passed
+                                {% elif inspection.safety_check == 'Failed' %}
+                                    failed
+                                {% else %}
+                                    review
+                                {% endif %}">
+                                    {{ inspection.safety_check }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="result
+                                {% if inspection.equipment_check == 'Passed' %}
+                                    passed
+                                {% elif inspection.equipment_check == 'Failed' %}
+                                    failed
+                                {% else %}
+                                    review
+                                {% endif %}">
+                                    {{ inspection.equipment_check }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="result
+                                {% if inspection.structural_check == 'Passed' %}
+                                    passed
+                                {% elif inspection.structural_check == 'Failed' %}
+                                    failed
+                                {% else %}
+                                    review
+                                {% endif %}">
+                                    {{ inspection.structural_check }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="result
+                                {% if inspection.inspection_result == 'Passed' %}
+                                    passed
+                                {% elif inspection.inspection_result == 'Failed' %}
+                                    failed
+                                {% else %}
+                                    review
+                                {% endif %}">
+                                    {{ inspection.inspection_result }}
+                                </span>
+                            </td>
+
+                            <td class="remarks">
+                                {{ inspection.inspection_remarks or 'Not provided' }}
+                            </td>
+
+                            <td class="remarks">
+                                {{ inspection.corrective_actions or 'None recorded' }}
+                            </td>
+
+                            <td>
+                                {{ inspection.next_inspection_date or 'Not scheduled' }}
+                            </td>
+
+                            <td>
+                                {{ inspection.recorded_at }}
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-message">
+            <h3>No Inspection Records Found</h3>
+
+            <p>
+                Inspection records will appear here
+                after they are submitted.
+            </p>
+        </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('solar_inspection') }}"
+       class="back-link">
+        ← Back to Inspection Registration
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commissioning History | INFRA SIGHT AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .history-container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 35px auto;
+        }
+
+        .history-header {
+            margin-bottom: 25px;
+        }
+
+        .history-header h1 {
+            margin-bottom: 8px;
+        }
+
+        .history-table-wrapper {
+            overflow-x: auto;
+            margin-top: 25px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1100px;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .history-table th {
+            background: #102b46;
+            color: white;
+        }
+
+        .history-table tr:hover {
+            background: rgba(100, 160, 220, 0.08);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #e8edf3;
+            color: #24364b;
+        }
+
+        .empty-message {
+            padding: 25px;
+            text-align: center;
+            background: #f2f5f8;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="history-container">
+
+        <section class="history-header">
+            <h1>Solar Commissioning History</h1>
+            <p>
+                Review and monitor commissioning records for registered
+                solar infrastructure projects.
+            </p>
+        </section>
+
+        {% if commissioning_records %}
+
+        <div class="history-table-wrapper">
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Project</th>
+                        <th>Installation ID</th>
+                        <th>Commissioning Date</th>
+                        <th>Engineer</th>
+                        <th>Installed Capacity (MW)</th>
+                        <th>Operational Capacity (MW)</th>
+                        <th>Grid Synchronization</th>
+                        <th>Performance Test</th>
+                        <th>Safety Clearance</th>
+                        <th>Overall Status</th>
+                        <th>Recorded By</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in commissioning_records %}
+                    <tr>
+                        <td>{{ record.commissioning_id }}</td>
+                        <td>{{ record.project_name }}</td>
+                        <td>{{ record.installation_id }}</td>
+                        <td>{{ record.commissioning_date }}</td>
+                        <td>{{ record.commissioning_engineer }}</td>
+                        <td>{{ record.installed_capacity_mw }}</td>
+                        <td>{{ record.operational_capacity_mw }}</td>
+                        <td>
+                            <span class="status">
+                                {{ record.grid_synchronization }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status">
+                                {{ record.performance_test }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status">
+                                {{ record.safety_clearance }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status">
+                                {{ record.commissioning_status }}
+                            </span>
+                        </td>
+                        <td>{{ record.recorded_by }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty-message">
+            <h3>No Commissioning Records Found</h3>
+            <p>
+                Commissioning records will appear here after they are
+                successfully submitted.
+            </p>
+        </div>
+
+        {% endif %}
+
+        <a class="back-link" href="{{ url_for('solar_commissioning') }}">
+            ← Back to Solar Commissioning
+        </a>
+
+    </main>
+
+</body>
+</html>

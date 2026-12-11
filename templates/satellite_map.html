@@ -1,0 +1,830 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Satellite Imagery Explorer | INFRA SIGHT AI</title>
+
+    <!-- Leaflet Map CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #081321;
+            color: #e8f0fa;
+        }
+
+        /* HEADER */
+
+        header {
+            padding: 22px 28px;
+            background: #101f33;
+            border-bottom: 1px solid #263b54;
+        }
+
+        header h1 {
+            margin-bottom: 8px;
+            font-size: 24px;
+        }
+
+        header p {
+            color: #a9bbd0;
+            font-size: 14px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1500px;
+            margin: auto;
+            padding: 24px;
+        }
+
+        /* BACK LINK */
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 22px;
+            color: #65c8ff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+        }
+
+        /* PAGE INTRODUCTION */
+
+        .page-intro {
+            margin-bottom: 24px;
+        }
+
+        .page-intro h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .page-intro p {
+            color: #a9bbd0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* INFORMATION CARDS */
+
+        .info-panel {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(170px, 1fr)
+            );
+
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .info-card {
+            background: #12243a;
+            border: 1px solid #263d58;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .info-card span {
+            display: block;
+            color: #9eb2c9;
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .info-card strong {
+            color: #f1f6fc;
+            font-size: 16px;
+        }
+
+        /* MAP SECTION */
+
+        .map-heading {
+            margin-bottom: 14px;
+        }
+
+        .map-heading h2 {
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .map-heading p {
+            color: #a9bbd0;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        #map {
+            width: 100%;
+            height: 570px;
+            border: 1px solid #31465f;
+            border-radius: 12px;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* NDVI RESEARCH SECTION */
+
+        .ndvi-section {
+            margin-top: 30px;
+        }
+
+        .ndvi-section > h2 {
+            font-size: 21px;
+            margin-bottom: 9px;
+        }
+
+        .ndvi-description {
+            color: #a9bbd0;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .ndvi-panel {
+            background: #12243a;
+            border: 1px solid #263d58;
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .ndvi-panel h3 {
+            font-size: 16px;
+            margin-bottom: 16px;
+            color: #65c8ff;
+        }
+
+        .ndvi-panel p {
+            color: #c4d5e8;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 5px;
+        }
+
+        .ndvi-panel p strong {
+            color: #ffffff;
+        }
+
+        /* NDVI FORMULA */
+
+        .ndvi-formula {
+            background: #081321;
+            border: 1px solid #31465f;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 16px;
+            color: #65c8ff;
+            font-weight: bold;
+        }
+
+        /* NDVI TABLE */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .ndvi-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 14px;
+            font-size: 13px;
+        }
+
+        .ndvi-table th,
+        .ndvi-table td {
+            padding: 13px;
+            border-bottom: 1px solid #31465f;
+            text-align: left;
+        }
+
+        .ndvi-table th {
+            color: #65c8ff;
+            background: #0d1c2e;
+        }
+
+        .ndvi-table td {
+            color: #e8f0fa;
+        }
+
+        .ndvi-table tbody tr:hover {
+            background: #1a3048;
+        }
+
+        /* NDVI INTERPRETATION */
+
+        .ndvi-interpretation {
+            margin-top: 17px;
+            padding: 15px;
+            background: #0d1c2e;
+            border-radius: 7px;
+        }
+
+        .ndvi-interpretation h4 {
+            color: #65c8ff;
+            margin-bottom: 9px;
+            font-size: 14px;
+        }
+
+        /* RESEARCH LIMITATION */
+
+        .ndvi-warning {
+            margin-top: 16px;
+            padding: 15px;
+            background: #302a1b;
+            border-left: 4px solid #e5b84b;
+            border-radius: 5px;
+            color: #f0dca9;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* RESEARCH NOTE */
+
+        .notice {
+            margin-top: 18px;
+            padding: 17px;
+            background: #172b40;
+            border-left: 4px solid #36b5d9;
+            border-radius: 6px;
+            color: #c4d5e8;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .notice strong {
+            color: #ffffff;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 22px;
+            margin-top: 20px;
+            border-top: 1px solid #263b54;
+            color: #8195ad;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 18px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            #map {
+                height: 430px;
+            }
+
+            .page-intro h2 {
+                font-size: 19px;
+            }
+
+            .ndvi-formula {
+                font-size: 16px;
+            }
+
+            .ndvi-panel {
+                padding: 16px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h1>INFRA SIGHT AI</h1>
+
+        <p>
+            Satellite Imagery and Earth Observation Explorer
+        </p>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <!-- BACK NAVIGATION -->
+
+        <a
+            class="back-link"
+            href="{{ url_for('environmental_studies') }}"
+        >
+            ← Back to Environmental Studies
+        </a>
+
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section class="page-intro">
+
+            <h2>Satellite Imagery Explorer</h2>
+
+            <p>
+                Explore satellite imagery and geographical
+                characteristics of selected study locations
+                for solar infrastructure and environmental research.
+            </p>
+
+        </section>
+
+
+        <!-- STUDY INFORMATION -->
+
+        <section class="info-panel">
+
+            <div class="info-card">
+
+                <span>STUDY LOCATION</span>
+
+                <strong>
+                    {{ study_location.name }}
+                </strong>
+
+            </div>
+
+            <div class="info-card">
+
+                <span>REGION</span>
+
+                <strong>
+                    {{ study_location.state }}
+                </strong>
+
+            </div>
+
+            <div class="info-card">
+
+                <span>STUDY AREA</span>
+
+                <strong>
+                    {{ study_location.area_km2 }} km²
+                </strong>
+
+            </div>
+
+            <div class="info-card">
+
+                <span>SATELLITE DATA</span>
+
+                <strong>
+                    {{ study_location.satellite }}
+                </strong>
+
+            </div>
+
+            <div class="info-card">
+
+                <span>OBSERVATION DATE</span>
+
+                <strong>
+                    {{ study_location.observation_date }}
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- SATELLITE MAP -->
+
+        <section>
+
+            <div class="map-heading">
+
+                <h2>Satellite Imagery Map</h2>
+
+                <p>
+                    Explore the Mahabubnagar Rural study location
+                    using satellite imagery. Zoom in and out to
+                    examine the surrounding landscape.
+                </p>
+
+            </div>
+
+            <div id="map"></div>
+
+        </section>
+
+
+        <!-- NDVI RESEARCH INFORMATION -->
+
+        <section class="ndvi-section">
+
+            <h2>NDVI Environmental Analysis</h2>
+
+            <p class="ndvi-description">
+                Preliminary vegetation-index observations from
+                the Sentinel-2 Level-2A imagery selected for the
+                Mahabubnagar Rural study area.
+            </p>
+
+
+            <!-- SATELLITE OBSERVATION DETAILS -->
+
+            <div class="ndvi-panel">
+
+                <h3>1. Satellite Observation Details</h3>
+
+<p>
+    <strong>Satellite:</strong>
+    {{ study_location.satellite }}
+</p>
+
+<p>
+    <strong>Product:</strong>
+    {{ study_location.product_level }}
+</p>
+
+<p>
+    <strong>Observation Date:</strong>
+    {{ study_location.observation_date }}
+</p>
+
+<p>
+    <strong>Study Location:</strong>
+    {{ study_location.name }}, {{ study_location.state }}
+</p>
+
+<p>
+    <strong>Area of Interest:</strong>
+    {{ study_location.area_km2 }} km?
+</p>
+
+<p>
+    <strong>Latitude:</strong>
+    {{ "%.5f"|format(study_location.latitude) }}
+</p>
+
+<p>
+    <strong>Longitude:</strong>
+    {{ "%.5f"|format(study_location.longitude) }}
+</p>
+
+<p>
+    <strong>Product Identifier:</strong>
+    {{ study_location.product_identifier }}
+</p>
+
+<p>
+    <strong>Data Source:</strong>
+    {{ study_location.data_source }}
+</p>
+
+</div>
+
+
+            <!-- NDVI CALCULATION METHOD -->
+
+            <div class="ndvi-panel">
+
+                <h3>2. NDVI Calculation Method</h3>
+
+                <div class="ndvi-formula">
+
+                    NDVI = (B08 − B04) / (B08 + B04)
+
+                </div>
+
+                <p>
+                    <strong>B08:</strong>
+                    Near Infrared (NIR) band.
+                </p>
+
+                <p>
+                    <strong>B04:</strong>
+                    Red band.
+                </p>
+
+                <p>
+                    NDVI (Normalized Difference Vegetation Index)
+                    is used to examine vegetation-related
+                    characteristics using satellite imagery.
+                </p>
+
+                <p>
+                    Higher positive NDVI values generally indicate
+                    stronger vegetation-related reflectance,
+                    while values near zero or negative values
+                    can indicate sparse vegetation or other
+                    surface characteristics.
+                </p>
+
+            </div>
+
+
+            <!-- HISTOGRAM OBSERVATIONS -->
+
+            <div class="ndvi-panel">
+
+                <h3>3. Selected NDVI Histogram Readings</h3>
+
+                <p>
+                    The following values were recorded from
+                    selected histogram tooltip observations
+                    in the Copernicus Data Space Browser.
+                </p>
+
+                <div class="table-container">
+
+                    <table class="ndvi-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>NDVI Value</th>
+                                <th>Frequency</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+                {% for reading in ndvi_readings %}
+                <tr>
+                    <td>{{ "%.3f"|format(reading.ndvi_value) }}</td>
+                    <td>{{ reading.frequency }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="2">No NDVI observations available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- PRELIMINARY INTERPRETATION -->
+
+                <div class="ndvi-interpretation">
+
+                    <h4>Preliminary Interpretation</h4>
+
+                    <p>
+                        <strong>0.111 – 0.142:</strong>
+                        Low positive NDVI observations.
+                    </p>
+
+                    <p>
+                        <strong>0.241:</strong>
+                        A comparatively higher positive NDVI observation.
+                    </p>
+
+                    <p>
+                        <strong>0.856:</strong>
+                        A high positive NDVI observation that
+                        requires validation against the original raster.
+                    </p>
+
+                </div>
+
+
+                <!-- RESEARCH LIMITATIONS -->
+
+                <div class="ndvi-warning">
+
+                    <strong>Research Limitation:</strong>
+
+                    These are selected histogram readings,
+                    not complete pixel statistics or the
+                    calculated mean NDVI of the study area.
+
+                    The 0.856 observation should be checked
+                    against the original raster.
+
+                    A reliable vegetation assessment requires
+                    complete raster statistics, appropriate
+                    cloud and shadow masking, and spatial analysis.
+
+                    This page does not yet display an exported
+                    NDVI raster or a verified AOI polygon.
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MAP RESEARCH NOTE -->
+
+<section class="notice">
+
+    <strong>Map Research Note:</strong>
+
+    <p>
+        The marker identifies the reference coordinate
+        for {{ study_location.name }},
+        {{ study_location.state }}.
+    </p>
+
+    <p>
+        The study covers an Area of Interest (AOI)
+        of {{ study_location.area_km2 }} km?.
+        The marker does not represent the exact AOI boundary.
+    </p>
+
+    <p>
+        The displayed Esri satellite basemap is intended
+        for visual exploration. It is not the original
+        {{ study_location.satellite }} {{ study_location.product_level }}
+        scene or an NDVI raster.
+    </p>
+
+    <p>
+        <strong>Research Notes:</strong>
+        {{ study_location.research_notes }}
+    </p>
+
+</section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        INFRA SIGHT AI |
+        Solar Infrastructure and Environmental Intelligence
+
+    </footer>
+
+
+    <!-- LEAFLET MAP JAVASCRIPT -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+
+    <script>
+
+        (() => {
+
+            // -------------------------------------
+            // 1. STUDY LOCATION COORDINATES
+            // -------------------------------------
+
+            const studyLatitude =
+                Number("{{ study_location.latitude }}");
+
+            const studyLongitude =
+                Number("{{ study_location.longitude }}");
+
+
+            // -------------------------------------
+            // 2. INITIALIZE THE MAP
+            // -------------------------------------
+
+            const map = L.map("map").setView(
+                [studyLatitude, studyLongitude],
+                12
+            );
+
+
+            // -------------------------------------
+            // 3. SATELLITE IMAGERY BASEMAP
+            // -------------------------------------
+
+            const satelliteLayer = L.tileLayer(
+
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+
+                {
+                    attribution: "Tiles © Esri",
+                    maxZoom: 19
+                }
+
+            );
+
+            satelliteLayer.addTo(map);
+
+
+            // -------------------------------------
+            // 4. PLACE LABELS OVERLAY
+            // -------------------------------------
+
+            const labelsLayer = L.tileLayer(
+
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+
+                {
+                    attribution: "Labels © Esri",
+                    maxZoom: 19
+                }
+
+            );
+
+            labelsLayer.addTo(map);
+
+
+            // -------------------------------------
+            // 5. STUDY LOCATION MARKER
+            // -------------------------------------
+
+            const marker = L.marker([
+
+                studyLatitude,
+                studyLongitude
+
+            ]).addTo(map);
+
+
+            // Marker popup information
+
+            marker.bindPopup(`
+
+                <strong>Mahabubnagar Rural</strong><br>
+
+                Telangana, India<br>
+
+                Latitude: ${studyLatitude}<br>
+
+                Longitude: ${studyLongitude}
+
+            `);
+
+
+            marker.openPopup();
+
+
+            // -------------------------------------
+            // 6. MAP LAYER CONTROLS
+            // -------------------------------------
+
+            const baseLayers = {
+
+                "Satellite Imagery": satelliteLayer
+
+            };
+
+
+            const overlays = {
+
+                "Place Labels": labelsLayer
+
+            };
+
+
+            L.control.layers(
+
+                baseLayers,
+                overlays
+
+            ).addTo(map);
+
+
+            // -------------------------------------
+            // 7. MAP SCALE
+            // -------------------------------------
+
+            L.control.scale().addTo(map);
+
+        })();
+
+    </script>
+
+</body>
+
+</html>

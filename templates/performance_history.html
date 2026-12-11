@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Performance History | INFRA SIGHT AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .history-container {
+            width: 95%;
+            max-width: 1500px;
+            margin: 40px auto;
+        }
+
+        .history-header {
+            margin-bottom: 25px;
+        }
+
+        .history-header h1 {
+            margin-bottom: 10px;
+        }
+
+        .history-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 10px;
+        }
+
+        .history-table {
+            width: 100%;
+            min-width: 1200px;
+            border-collapse: collapse;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+        }
+
+        .history-table th {
+            font-weight: 600;
+        }
+
+        .history-table td {
+            font-size: 14px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .normal {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .underperforming {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .critical {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .needs-review {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .message {
+            padding: 14px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .empty-message {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="history-container">
+
+        <header class="history-header">
+            <h1>Solar Performance Monitoring History</h1>
+
+            <p>
+                Review energy generation, plant availability,
+                performance ratios and operational status
+                across registered solar installations.
+            </p>
+        </header>
+
+        {% if error_message %}
+            <div class="message error-message">
+                {{ error_message }}
+            </div>
+        {% endif %}
+
+        <section class="history-table-wrapper">
+
+            {% if monitoring_records %}
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>Record ID</th>
+                            <th>Project</th>
+                            <th>District</th>
+                            <th>Installation ID</th>
+                            <th>Monitoring Date</th>
+                            <th>Energy Generated (MWh)</th>
+                            <th>Expected Generation (MWh)</th>
+                            <th>Performance Ratio (%)</th>
+                            <th>Plant Availability (%)</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                            <th>Recorded By</th>
+                            <th>Recorded At</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in monitoring_records %}
+
+                            <tr>
+                                <td>{{ record.monitoring_id }}</td>
+                                <td>{{ record.project_name }}</td>
+                                <td>{{ record.district }}</td>
+                                <td>{{ record.installation_id }}</td>
+                                <td>{{ record.monitoring_date }}</td>
+                                <td>{{ record.energy_generated_mwh }}</td>
+                                <td>{{ record.expected_generation_mwh }}</td>
+                                <td>{{ record.performance_ratio }}</td>
+                                <td>{{ record.plant_availability }}</td>
+
+                                <td>
+                                    {% if record.monitoring_status == "Normal" %}
+                                        <span class="status normal">
+                                            Normal
+                                        </span>
+
+                                    {% elif record.monitoring_status == "Underperforming" %}
+                                        <span class="status underperforming">
+                                            Underperforming
+                                        </span>
+
+                                    {% elif record.monitoring_status == "Critical" %}
+                                        <span class="status critical">
+                                            Critical
+                                        </span>
+
+                                    {% else %}
+                                        <span class="status needs-review">
+                                            Needs Review
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {{ record.performance_remarks or "—" }}
+                                </td>
+
+                                <td>{{ record.recorded_by }}</td>
+                                <td>{{ record.recorded_at }}</td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            {% else %}
+
+                <div class="empty-message">
+                    <h3>No Performance Records Available</h3>
+                    <p>
+                        Performance monitoring records will
+                        appear here after they are submitted.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <a href="{{ url_for('home') }}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+</body>
+</html>

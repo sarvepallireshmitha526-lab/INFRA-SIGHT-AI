@@ -1,0 +1,907 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SolarFlow Dashboard | INFRA SIGHT AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #081323;
+            color: #e8eef8;
+            font-family: Arial, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .solar-container {
+            max-width: 1450px;
+            margin: auto;
+            padding: 30px 25px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 22px;
+            color: #69baf0;
+            font-size: 14px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 10px;
+            font-size: 32px;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: #9aabc2;
+            line-height: 1.6;
+        }
+
+        .heading-tag {
+            padding: 10px 15px;
+            border: 1px solid #27618b;
+            border-radius: 20px;
+            background: #102b43;
+            color: #80d3ff;
+            font-size: 12px;
+        }
+
+        .section-card {
+            padding: 25px;
+            margin-bottom: 25px;
+            background: #112139;
+            border: 1px solid #263c59;
+            border-radius: 14px;
+        }
+
+        .section-heading {
+            margin: 0 0 8px;
+            font-size: 21px;
+        }
+
+        .section-description {
+            margin: 0 0 22px;
+            color: #9aabc2;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* OVERVIEW CARDS */
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 28px;
+        }
+
+        .overview-card {
+            padding: 22px;
+            background: #112139;
+            border: 1px solid #263c59;
+            border-radius: 12px;
+        }
+
+        .overview-label {
+            color: #9aabc2;
+            font-size: 13px;
+            margin-bottom: 13px;
+        }
+
+        .overview-value {
+            color: #ffffff;
+            font-size: 29px;
+            font-weight: bold;
+        }
+
+        .overview-note {
+            margin-top: 9px;
+            color: #7f94ae;
+            font-size: 12px;
+        }
+
+        /* MODULE NAVIGATION */
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .module-card {
+            display: block;
+            min-height: 145px;
+            padding: 20px;
+            background: #0c1b30;
+            border: 1px solid #2b4260;
+            border-radius: 11px;
+            transition: 0.2s ease;
+        }
+
+        .module-card:hover {
+            transform: translateY(-3px);
+            border-color: #38a9ed;
+            background: #132943;
+        }
+
+        .module-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            margin-bottom: 13px;
+            border-radius: 9px;
+            background: #173b59;
+            color: #80d3ff;
+            font-size: 19px;
+        }
+
+        .module-card h3 {
+            margin: 0 0 9px;
+            color: #e8eef8;
+            font-size: 16px;
+        }
+
+        .module-card p {
+            margin: 0;
+            color: #9aabc2;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .module-arrow {
+            display: block;
+            margin-top: 13px;
+            color: #69baf0;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* FORM */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 19px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #cbd7e8;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #344b69;
+            border-radius: 7px;
+            background: #09172a;
+            color: white;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: 2px solid #38a9ed;
+            border-color: #38a9ed;
+        }
+
+        .submit-button {
+            margin-top: 22px;
+            padding: 13px 25px;
+            background: #1688d4;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background: #0873b9;
+        }
+
+        /* MESSAGES */
+
+        .message {
+            padding: 14px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .success-message {
+            background: #123c32;
+            color: #8cf0c0;
+            border: 1px solid #267b5d;
+        }
+
+        .error-message {
+            background: #452326;
+            color: #ffb5b5;
+            border: 1px solid #9b4242;
+        }
+
+        /* PROJECT TABLE */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #2a405d;
+            font-size: 13px;
+        }
+
+        th {
+            background: #0c1a2d;
+            color: #69baf0;
+        }
+
+        td {
+            color: #d3deed;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #173d54;
+            color: #80d3ff;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .action-link {
+            display: inline-block;
+            padding: 9px 12px;
+            margin: 3px;
+            border-radius: 6px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .document-link {
+            background: #126caa;
+        }
+
+        .document-link:hover {
+            background: #1688d4;
+        }
+
+        .status-link {
+            background: #176b50;
+        }
+
+        .status-link:hover {
+            background: #218b68;
+        }
+
+        .empty-state {
+            padding: 25px 0;
+            color: #9aabc2;
+            line-height: 1.7;
+        }
+
+        .footer {
+            padding: 25px;
+            color: #8193aa;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* MAIN PLATFORM NAVIGATION */
+        .main-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 230px;
+            height: 100vh;
+            padding: 28px 18px;
+            background: #0c1b30;
+            border-right: 1px solid #263c59;
+            z-index: 1000;
+        }
+
+        .sidebar-brand {
+            color: #80d3ff;
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-subtitle {
+            color: #8193aa;
+            font-size: 11px;
+            margin-bottom: 32px;
+        }
+
+        .sidebar-label {
+            color: #7188a4;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            margin: 20px 10px 12px;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 12px 13px;
+            margin-bottom: 7px;
+            color: #b7c7dc;
+            border-radius: 7px;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: #173b59;
+            color: #80d3ff;
+        }
+
+        .solar-container {
+            max-width: 1450px;
+            margin: 0 auto 0 230px;
+            padding: 30px 25px;
+        }
+        @media (max-width: 950px) {
+            .main-sidebar { position: relative; width: 100%; height: auto; padding: 18px; }
+            .sidebar-subtitle { margin-bottom: 15px; }
+            .sidebar-label { margin-top: 10px; }
+            .sidebar-link { display: inline-block; margin: 3px; }
+            .solar-container { margin: 0 auto; }
+            .overview-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .module-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .solar-container {
+                padding: 20px 14px;
+            }
+
+            .page-heading h1 {
+                font-size: 26px;
+            }
+
+            .overview-grid,
+            .module-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+
+            .section-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="main-sidebar" aria-label="Main navigation">
+    <div class="sidebar-brand">INFRA SIGHT AI</div>
+    <div class="sidebar-subtitle">Solar Infrastructure Intelligence</div>
+
+    <div class="sidebar-label">MAIN PLATFORM</div>
+
+    <a href="{{ url_for('home') }}" class="sidebar-link">⌂ Dashboard</a>
+    <a href="{{ url_for('solarflow') }}" class="sidebar-link active">☀ SolarFlow</a>
+    <a href="{{ url_for('solar_impact') }}" class="sidebar-link">◈ Solar Impact</a>
+    <a href="{{ url_for('research_locations') }}" class="sidebar-link">⌖ Research Locations</a>
+    <a href="{{ url_for('environmental_studies') }}" class="sidebar-link">♧ Environmental Studies</a>
+</nav>
+
+
+<main class="solar-container">
+
+    <a href="{{ url_for('home') }}" class="back-link">
+        ← Back to INFRA SIGHT AI
+    </a>
+
+    <!-- PAGE HEADER -->
+
+    <header class="page-heading">
+
+        <div>
+            <h1>SolarFlow Dashboard</h1>
+
+            <p>
+                Solar Infrastructure Workflow and Project
+                Management System
+            </p>
+        </div>
+
+        <div class="heading-tag">
+            SOLAR INFRASTRUCTURE MANAGEMENT
+        </div>
+
+    </header>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% if success_message %}
+        <div class="message success-message">
+            {{ success_message }}
+        </div>
+    {% endif %}
+
+    {% if error_message %}
+        <div class="message error-message">
+            {{ error_message }}
+        </div>
+    {% endif %}
+
+
+    <!-- DASHBOARD STATISTICS -->
+
+    {% set stats = namespace(
+        total=0,
+        approved=0,
+        submitted=0,
+        under_review=0,
+        total_capacity=0
+    ) %}
+
+    {% for project in projects %}
+
+        {% set stats.total = stats.total + 1 %}
+        {% set stats.total_capacity =
+            stats.total_capacity + (project.capacity_mw | float)
+        %}
+
+        {% if project.application_status == "Approved" %}
+            {% set stats.approved = stats.approved + 1 %}
+        {% elif project.application_status == "Submitted" %}
+            {% set stats.submitted = stats.submitted + 1 %}
+        {% elif project.application_status == "Under Review" %}
+            {% set stats.under_review = stats.under_review + 1 %}
+        {% endif %}
+
+    {% endfor %}
+
+    <section class="overview-grid">
+
+        <div class="overview-card">
+            <div class="overview-label">Total Solar Projects</div>
+            <div class="overview-value">{{ stats.total }}</div>
+            <div class="overview-note">Registered project records</div>
+        </div>
+
+        <div class="overview-card">
+            <div class="overview-label">Total Registered Capacity</div>
+            <div class="overview-value">
+                {{ "%.2f"|format(stats.total_capacity) }}
+            </div>
+            <div class="overview-note">Combined capacity in MW</div>
+        </div>
+
+        <div class="overview-card">
+            <div class="overview-label">Approved Projects</div>
+            <div class="overview-value">{{ stats.approved }}</div>
+            <div class="overview-note">Application status: Approved</div>
+        </div>
+
+        <div class="overview-card">
+            <div class="overview-label">Applications in Progress</div>
+            <div class="overview-value">
+                {{ stats.submitted + stats.under_review }}
+            </div>
+            <div class="overview-note">
+                Submitted and Under Review
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- SOLARFLOW MODULES -->
+
+    <section class="section-card">
+
+        <h2 class="section-heading">SolarFlow Operations</h2>
+
+        <p class="section-description">
+            Access the different stages of solar infrastructure
+            project management.
+        </p>
+
+        <div class="module-grid">
+
+            <a href="{{ url_for('technical_feasibility') }}"
+               class="module-card">
+                <div class="module-icon">01</div>
+                <h3>Technical Feasibility</h3>
+                <p>Evaluate site suitability, shading and estimated generation.</p>
+                <span class="module-arrow">Open Module →</span>
+            </a>
+
+            <a href="{{ url_for('feasibility_history') }}"
+               class="module-card">
+                <div class="module-icon">02</div>
+                <h3>Feasibility History</h3>
+                <p>Review previously recorded technical assessments.</p>
+                <span class="module-arrow">View History →</span>
+            </a>
+
+            <a href="{{ url_for('grid_connectivity') }}"
+               class="module-card">
+                <div class="module-icon">03</div>
+                <h3>Grid Connectivity</h3>
+                <p>Record grid connection and substation assessments.</p>
+                <span class="module-arrow">Open Module →</span>
+            </a>
+
+            <a href="{{ url_for('grid_connectivity_history') }}"
+               class="module-card">
+                <div class="module-icon">04</div>
+                <h3>Grid Connectivity History</h3>
+                <p>Review previously recorded grid assessments.</p>
+                <span class="module-arrow">View History →</span>
+            </a>
+
+            <a href="{{ url_for('solar_installation') }}"
+               class="module-card">
+                <div class="module-icon">05</div>
+                <h3>Installation Management</h3>
+                <p>Track contractors, installation dates and project progress.</p>
+                <span class="module-arrow">Open Module →</span>
+            </a>
+
+            <a href="{{ url_for('installation_history') }}"
+               class="module-card">
+                <div class="module-icon">06</div>
+                <h3>Installation History</h3>
+                <p>Review installation records and completion progress.</p>
+                <span class="module-arrow">View History →</span>
+            </a>
+
+            <a href="{{ url_for('solar_inspection') }}"
+               class="module-card">
+                <div class="module-icon">07</div>
+                <h3>Solar Inspection</h3>
+                <p>Record safety, equipment and structural inspections.</p>
+                <span class="module-arrow">Open Module →</span>
+            </a>
+
+            <a href="{{ url_for('inspection_history') }}"
+               class="module-card">
+                <div class="module-icon">08</div>
+                <h3>Inspection History</h3>
+                <p>Review inspection results and corrective actions.</p>
+                <span class="module-arrow">View History →</span>
+            </a>
+
+            <a href="{{ url_for('solar_commissioning') }}"
+               class="module-card">
+                <div class="module-icon">09</div>
+                <h3>Solar Commissioning</h3>
+                <p>Record commissioning, grid synchronisation and testing.</p>
+                <span class="module-arrow">Open Module →</span>
+            </a>
+
+            <a href="{{ url_for('commissioning_history') }}"
+               class="module-card">
+                <div class="module-icon">10</div>
+                <h3>Commissioning History</h3>
+                <p>Review commissioning and operational readiness records.</p>
+                <span class="module-arrow">View History →</span>
+            </a>
+
+            <a href="{{ url_for('solar_maintenance') }}"
+               class="module-card">
+                <div class="module-icon">11</div>
+                <h3>Operations & Maintenance</h3>
+                <p>Track maintenance activities, issues and service schedules.</p>
+                <span class="module-arrow">Open Module →</span>
+            </a>
+
+            <a href="{{ url_for('maintenance_history') }}"
+               class="module-card">
+                <div class="module-icon">12</div>
+                <h3>Maintenance History</h3>
+                <p>Review maintenance activities and recorded observations.</p>
+                <span class="module-arrow">View History →</span>
+            </a>
+
+            <a href="{{ url_for('performance_monitoring') }}"
+               class="module-card">
+                <div class="module-icon">13</div>
+                <h3>Performance Monitoring</h3>
+                <p>Record energy generation and plant availability.</p>
+                <span class="module-arrow">Open Module →</span>
+            </a>
+
+            <a href="{{ url_for('performance_monitoring_history') }}"
+               class="module-card">
+                <div class="module-icon">14</div>
+                <h3>Performance History</h3>
+                <p>Review previously recorded performance observations.</p>
+                <span class="module-arrow">View History →</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT REGISTRATION -->
+
+    <section class="section-card">
+
+        <h2 class="section-heading">Register a Solar Project</h2>
+
+        <p class="section-description">
+            Enter the project information to register a new
+            solar infrastructure application.
+        </p>
+
+        <form action="{{ url_for('solarflow') }}" method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="project_name">Project Name *</label>
+                    <input type="text"
+                           id="project_name"
+                           name="project_name"
+                           maxlength="150"
+                           placeholder="Enter project name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="applicant_name">Applicant Name *</label>
+                    <input type="text"
+                           id="applicant_name"
+                           name="applicant_name"
+                           maxlength="150"
+                           placeholder="Enter applicant name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="project_type">Project Type *</label>
+                    <select id="project_type" name="project_type" required>
+                        <option value="">Select project type</option>
+                        <option value="Rooftop Solar">Rooftop Solar</option>
+                        <option value="Ground-mounted Solar">Ground-mounted Solar</option>
+                        <option value="Floating Solar">Floating Solar</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="state">State *</label>
+                    <select id="state" name="state" required>
+                        <option value="">Select state</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="district">District *</label>
+                    <input type="text"
+                           id="district"
+                           name="district"
+                           maxlength="100"
+                           placeholder="Enter district"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Project Location *</label>
+                    <input type="text"
+                           id="location"
+                           name="location"
+                           maxlength="200"
+                           placeholder="Enter project location"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="capacity_mw">Installed Capacity (MW) *</label>
+                    <input type="number"
+                           id="capacity_mw"
+                           name="capacity_mw"
+                           min="0.01"
+                           step="any"
+                           placeholder="Example: 25.50"
+                           required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="description">Project Description</label>
+                    <textarea id="description"
+                              name="description"
+                              placeholder="Describe the solar project, infrastructure or objectives..."></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-button">
+                Submit Solar Application →
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- REGISTERED PROJECTS -->
+
+    <section class="section-card">
+
+        <h2 class="section-heading">Registered Solar Projects</h2>
+
+        <p class="section-description">
+            Project records retrieved from the INFRA SIGHT AI
+            PostgreSQL database.
+        </p>
+
+        {% if projects %}
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Project Name</th>
+                            <th>Applicant</th>
+                            <th>Project Type</th>
+                            <th>State</th>
+                            <th>District</th>
+                            <th>Capacity (MW)</th>
+                            <th>Status</th>
+                            <th>Registered On</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for project in projects %}
+
+                            <tr>
+
+                                <td>{{ project.project_id }}</td>
+
+                                <td>{{ project.project_name }}</td>
+
+                                <td>{{ project.applicant_name }}</td>
+
+                                <td>{{ project.project_type }}</td>
+
+                                <td>{{ project.state }}</td>
+
+                                <td>{{ project.district }}</td>
+
+                                <td>{{ project.capacity_mw }}</td>
+
+                                <td>
+                                    <span class="status">
+                                        {{ project.application_status }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ project.created_at.strftime('%d-%m-%Y') }}
+                                </td>
+
+                                <td>
+
+                                    <a href="{{ url_for(
+                                        'project_documents',
+                                        project_id=project.project_id
+                                    ) }}"
+                                       class="action-link document-link">
+                                        Manage Documents
+                                    </a>
+
+                                    <a href="{{ url_for(
+                                        'update_project_status',
+                                        project_id=project.project_id
+                                    ) }}"
+                                       class="action-link status-link">
+                                        Manage Status
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                No solar applications registered yet.
+                Submit your first project using the form above.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        INFRA SIGHT AI | SolarFlow Infrastructure Management
+    </footer>
+
+</main>
+
+</body>
+</html>
+

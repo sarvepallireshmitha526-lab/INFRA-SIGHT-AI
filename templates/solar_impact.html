@@ -1,0 +1,531 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Solar Impact Intelligence | INFRA SIGHT AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/solar_impact.css') }}">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>INFRA SIGHT AI</h2>
+            <p>Solar Infrastructure Intelligence</p>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('home') }}" class="nav-link">
+                <span>◈</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('solarflow') }}" class="nav-link">
+                <span>☀</span> SolarFlow
+            </a>
+
+            <a href="{{ url_for('solar_impact') }}"
+               class="nav-link active"
+               aria-current="page">
+                <span>🌍</span> Solar Impact
+            </a>
+
+            <a href="{{ url_for('research_locations') }}" class="nav-link">
+                <span>⌖</span> Research Locations
+            </a>
+
+            <a href="{{ url_for('environmental_studies') }}" class="nav-link">
+                <span>♧</span> Environmental Studies
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>INFRA SIGHT AI</p>
+            <span>Solar Intelligence System</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="impact-page">
+
+            <!-- HEADER -->
+            <div class="impact-header-tag">
+                🌍 GEOSPATIAL & ENVIRONMENTAL INTELLIGENCE
+            </div>
+
+
+            <!-- HERO -->
+            <section class="impact-hero">
+
+                <div class="impact-label">
+                    SOLAR IMPACT INTELLIGENCE
+                </div>
+
+                <div class="impact-symbol">🌏</div>
+
+                <h1>Understand Solar Development Beyond Infrastructure.</h1>
+
+                <p>
+                    Explore solar infrastructure research, regional
+                    environmental factors, land-use patterns and
+                    Earth observation opportunities through an
+                    integrated intelligence platform.
+                </p>
+
+                <div class="impact-actions">
+
+                    <a href="{{ url_for('research_locations') }}" class="impact-button">
+                        Explore Research Regions
+                    </a>
+
+                    <a href="{{ url_for('environmental_studies') }}"
+                       class="impact-secondary-button">
+                        View Research Layers
+                    </a>
+
+                </div>
+
+            </section>
+
+<!-- OFFICIAL REGIONAL SOLAR STATISTICS -->
+<section class="regional-statistics">
+
+    <div class="impact-label">OFFICIAL REGIONAL DATA</div>
+
+    <h2>Installed Solar Capacity</h2>
+
+    <p>
+        State-wise solar capacity based on official MNRE reporting.
+    </p>
+
+    <div class="statistics-grid">
+
+        {% for item in regional_statistics %}
+
+        <div class="stat-card">
+            <h3>{{ item.state }}</h3>
+
+            <div class="stat-value">
+                {{ "{:,.2f}".format(item.solar_total_mw) }} MW
+            </div>
+
+            <p>
+                Reporting date:
+                {{ item.report_date.strftime("%d %B %Y") }}
+            </p>
+
+            <small>{{ item.source_name }}</small>
+        </div>
+
+        {% else %}
+
+        <p>Regional statistics are currently unavailable.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+            <!-- OVERVIEW -->
+            <section class="impact-stats">
+
+                <div class="impact-stat-card">
+                    <h3>Research Regions</h3>
+                    <strong>{{ study_regions|length }}</strong>
+                    <p>Regional study reference areas</p>
+                </div>
+
+                <div class="impact-stat-card">
+                    <h3>Research Layers</h3>
+                    <strong>{{ research_layers|length }}</strong>
+                    <p>Environmental analysis categories</p>
+                </div>
+
+                <div class="impact-stat-card">
+                    <h3>Platform Focus</h3>
+                    <strong>4</strong>
+                    <p>Infrastructure and environmental themes</p>
+                </div>
+
+            </section>
+
+
+            <!-- MAP -->
+            <section class="impact-section">
+
+                <div class="impact-section-heading">
+                    <div class="impact-label">GEOSPATIAL EXPLORATION</div>
+                    <h2>Research Region Map</h2>
+                    <p>
+                        Explore the two regional reference locations
+                        selected for the INFRA SIGHT AI research framework.
+                    </p>
+                </div>
+
+                <div class="map-information">
+                    <span>
+                        <span class="map-legend-dot"></span>
+                        Regional reference point
+                    </span>
+
+                    <span>India | Telangana and Tamil Nadu</span>
+                </div>
+
+                <div id="research-map-container"
+                     role="application"
+                     aria-label="Interactive map showing regional research reference locations">
+                </div>
+
+                <div class="map-note">
+                    <strong>Research note:</strong>
+                    Map markers represent city-level reference points
+                    only. They do not indicate verified solar plant
+                    locations or measured environmental conditions.
+                </div>
+
+            </section>
+
+
+            <!-- RESEARCH LOCATIONS -->
+            <section class="impact-section" id="research-locations">
+
+                <div class="impact-section-heading">
+                    <div class="impact-label">REGIONAL RESEARCH</div>
+                    <h2>Selected Research Regions</h2>
+                    <p>
+                        Initial study areas for solar infrastructure
+                        and environmental intelligence.
+                    </p>
+                </div>
+
+                <div class="region-grid">
+
+                    {% for region in study_regions %}
+
+                    <article class="region-card">
+
+                        <div class="region-card-top">
+
+                            <div class="region-icon">📍</div>
+
+                            <span class="region-type">
+                                {{ region.reference_type }}
+                            </span>
+
+                        </div>
+
+                        <h3>{{ region.location }}</h3>
+
+                        <div class="region-state">
+                            {{ region.name }}, India
+                        </div>
+
+                        <div class="region-divider"></div>
+
+                        <div class="region-focus-label">
+                            Research Focus
+                        </div>
+
+                        <div class="region-focus">
+                            {{ region.focus }}
+                        </div>
+
+                        <p class="region-description">
+                            {{ region.description }}
+                        </p>
+
+                        <div class="coordinates">
+                            Latitude: {{ region.latitude }} |
+                            Longitude: {{ region.longitude }}
+                        </div>
+
+                    </article>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- ENVIRONMENTAL STUDIES -->
+            <section class="impact-section" id="environmental-studies">
+
+                <div class="impact-section-heading">
+
+                    <div class="impact-label">
+                        ENVIRONMENTAL INTELLIGENCE
+                    </div>
+
+                    <h2>Research and Analysis Layers</h2>
+
+                    <p>
+                        Planned research categories for studying
+                        the relationship between solar infrastructure
+                        and environmental conditions.
+                    </p>
+
+                </div>
+
+                <div class="research-layer-grid">
+
+                    {% for layer in research_layers %}
+
+                    <article class="research-layer-card">
+
+                        <div class="layer-icon">
+
+                            {% if loop.index == 1 %}
+                                ☀
+                            {% elif loop.index == 2 %}
+                                🗺
+                            {% elif loop.index == 3 %}
+                                🌿
+                            {% else %}
+                                🌍
+                            {% endif %}
+
+                        </div>
+
+                        <div class="layer-content">
+
+                            <h3>{{ layer.name }}</h3>
+
+                            <p>{{ layer.description }}</p>
+
+                            <span class="layer-status">
+                                {{ layer.status }}
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- METHODOLOGY -->
+            <section class="impact-section">
+
+                <div class="impact-section-heading">
+
+                    <div class="impact-label">
+                        RESEARCH FRAMEWORK
+                    </div>
+
+                    <h2>Environmental Intelligence Methodology</h2>
+
+                    <p>
+                        A proposed workflow for developing
+                        evidence-based solar environmental research.
+                    </p>
+
+                </div>
+
+                <div class="methodology-grid">
+
+                    <article class="method-step">
+                        <span>01</span>
+                        <h3>Data Collection</h3>
+                        <p>
+                            Identify suitable satellite imagery,
+                            infrastructure records and geographic datasets.
+                        </p>
+                    </article>
+
+                    <article class="method-step">
+                        <span>02</span>
+                        <h3>Geospatial Analysis</h3>
+                        <p>
+                            Examine regional patterns, geographic
+                            characteristics and land-use information.
+                        </p>
+                    </article>
+
+                    <article class="method-step">
+                        <span>03</span>
+                        <h3>Environmental Assessment</h3>
+                        <p>
+                            Study vegetation, land-use changes and
+                            relevant environmental indicators.
+                        </p>
+                    </article>
+
+                    <article class="method-step">
+                        <span>04</span>
+                        <h3>Research Insights</h3>
+                        <p>
+                            Organize findings into reports,
+                            visualizations and research observations.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- RESEARCH NOTICE -->
+            <section class="research-notice">
+
+                <h3>Research Development Status</h3>
+
+                <p>
+                    INFRA SIGHT AI is currently establishing its
+                    geospatial and environmental research framework.
+                    The research layers displayed here are planned
+                    analysis categories. Satellite-derived measurements,
+                    verified solar facility coordinates and environmental
+                    assessment results will be incorporated after
+                    appropriate datasets are collected and analyzed.
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- LEAFLET MAP -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const mapContainer = document.getElementById(
+        "research-map-container"
+    );
+
+    const regions = {{ study_regions | tojson }};
+
+    // Check whether the map container and Leaflet are available.
+
+    if (!mapContainer || typeof L === "undefined") {
+
+        console.error(
+            "Map could not be initialized. Check the Leaflet library."
+        );
+
+        if (mapContainer) {
+            mapContainer.innerHTML =
+                "Map unavailable. Please check your internet connection.";
+        }
+
+        return;
+    }
+
+    // Initialize map.
+
+    const map = L.map("research-map-container", {
+        scrollWheelZoom: false
+    });
+
+    // OpenStreetMap base layer.
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution: "&copy; OpenStreetMap contributors",
+            maxZoom: 18
+        }
+    ).addTo(map);
+
+    const markers = [];
+
+    // Add regional reference markers.
+
+    regions.forEach(function (region) {
+
+        const latitude = Number(region.latitude);
+        const longitude = Number(region.longitude);
+
+        if (
+            !Number.isFinite(latitude) ||
+            !Number.isFinite(longitude)
+        ) {
+            return;
+        }
+
+        const marker = L.marker([
+            latitude,
+            longitude
+        ]).addTo(map);
+
+        // Build popup content safely using textContent.
+
+        const popupContent = document.createElement("div");
+
+        const locationTitle = document.createElement("strong");
+        locationTitle.textContent = region.location;
+
+        const regionName = document.createElement("div");
+        regionName.textContent = region.name + ", India";
+
+        const referenceType = document.createElement("small");
+        referenceType.textContent = region.reference_type;
+
+        popupContent.appendChild(locationTitle);
+        popupContent.appendChild(regionName);
+        popupContent.appendChild(referenceType);
+
+        marker.bindPopup(popupContent);
+
+        markers.push(marker);
+
+    });
+
+    // Automatically position the map around available markers.
+
+    if (markers.length > 0) {
+
+        const markerGroup = L.featureGroup(markers);
+
+        map.fitBounds(
+            markerGroup.getBounds().pad(0.3)
+        );
+
+    } else {
+
+        // Default view of India when no regional markers are available.
+
+        map.setView([20.5937, 78.9629], 5);
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+

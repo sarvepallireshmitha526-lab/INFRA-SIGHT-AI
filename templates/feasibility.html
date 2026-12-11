@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Technical Feasibility | INFRA SIGHT AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px 20px;
+            font-family: Arial, sans-serif;
+            background: #071426;
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 30px;
+            background: #10243d;
+            border: 1px solid #254362;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #55c4ff;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #a9bfd5;
+            margin-bottom: 25px;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .nav-link {
+            display: inline-block;
+            padding: 11px 16px;
+            border: 1px solid #087fbd;
+            border-radius: 6px;
+            color: #55c4ff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #087fbd;
+            color: white;
+        }
+
+        .history-link {
+            background: #087fbd;
+            color: white;
+        }
+
+        .history-link:hover {
+            background: #069cdb;
+        }
+
+        .section-title {
+            color: #55c4ff;
+            margin-top: 28px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #294765;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #42617f;
+            border-radius: 6px;
+            background: #071426;
+            color: white;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 30px;
+            padding: 15px;
+            background: #087fbd;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #069cdb;
+        }
+
+        .success {
+            padding: 13px;
+            margin: 20px 0;
+            background: #164b37;
+            color: #a7f3d0;
+            border-radius: 6px;
+        }
+
+        .error {
+            padding: 13px;
+            margin: 20px 0;
+            background: #592b32;
+            color: #fecaca;
+            border-radius: 6px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #55c4ff;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .navigation {
+                flex-direction: column;
+            }
+
+            .nav-link {
+                text-align: center;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Technical Feasibility Assessment</h1>
+
+        <p class="subtitle">
+            INFRA SIGHT AI — SolarFlow Infrastructure Management
+        </p>
+
+        <!-- PAGE NAVIGATION -->
+
+        <div class="navigation">
+
+            <a
+                href="{{ url_for('feasibility_history') }}"
+                class="nav-link history-link"
+            >
+                View Assessment History →
+            </a>
+
+            <a
+                href="{{ url_for('solarflow') }}"
+                class="nav-link"
+            >
+                SolarFlow Dashboard
+            </a>
+
+        </div>
+
+        {% if success_message %}
+            <div class="success">
+                {{ success_message }}
+            </div>
+        {% endif %}
+
+        {% if error_message %}
+            <div class="error">
+                {{ error_message }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+
+            <h3 class="section-title">
+                1. Project Information
+            </h3>
+
+            <label for="project_id">
+                Select Solar Project
+            </label>
+
+            <select name="project_id" id="project_id" required>
+
+                <option value="">Select a project</option>
+
+                {% for project in projects %}
+
+                    <option value="{{ project.project_id }}">
+
+                        {{ project.project_name }}
+                        — {{ project.district }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <h3 class="section-title">
+                2. Site Assessment
+            </h3>
+
+            <div class="form-grid">
+
+                <div>
+
+                    <label for="available_area_acres">
+                        Available Land Area (Acres)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="available_area_acres"
+                        name="available_area_acres"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+                <div>
+
+                    <label for="site_suitability">
+                        Site Suitability
+                    </label>
+
+                    <select
+                        id="site_suitability"
+                        name="site_suitability"
+                        required
+                    >
+
+                        <option value="">Select suitability</option>
+                        <option value="High">High</option>
+                        <option value="Moderate">Moderate</option>
+                        <option value="Low">Low</option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label for="shading_level">
+                        Shading Level
+                    </label>
+
+                    <select
+                        id="shading_level"
+                        name="shading_level"
+                        required
+                    >
+
+                        <option value="">Select shading</option>
+                        <option value="Low">Low</option>
+                        <option value="Moderate">Moderate</option>
+                        <option value="High">High</option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label for="site_condition">
+                        Site Condition
+                    </label>
+
+                    <select
+                        id="site_condition"
+                        name="site_condition"
+                        required
+                    >
+
+                        <option value="">Select condition</option>
+                        <option value="Suitable">Suitable</option>
+                        <option value="Requires Preparation">
+                            Requires Preparation
+                        </option>
+                        <option value="Unsuitable">Unsuitable</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <h3 class="section-title">
+                3. Energy Estimation
+            </h3>
+
+            <label for="estimated_generation_mwh">
+                Estimated Annual Energy Generation (MWh)
+            </label>
+
+            <input
+                type="number"
+                id="estimated_generation_mwh"
+                name="estimated_generation_mwh"
+                min="0"
+                step="0.01"
+                required
+            >
+
+
+            <h3 class="section-title">
+                4. Assessment Decision
+            </h3>
+
+            <label for="assessment_status">
+                Feasibility Result
+            </label>
+
+            <select
+                id="assessment_status"
+                name="assessment_status"
+                required
+            >
+
+                <option value="">Select result</option>
+                <option value="Pending">Pending</option>
+                <option value="Feasible">Feasible</option>
+                <option value="Not Feasible">Not Feasible</option>
+                <option value="Needs Review">Needs Review</option>
+
+            </select>
+
+            <label for="assessor_name">
+                Assessor Name
+            </label>
+
+            <input
+                type="text"
+                id="assessor_name"
+                name="assessor_name"
+                maxlength="150"
+                required
+            >
+
+            <label for="assessment_remarks">
+                Assessment Remarks
+            </label>
+
+            <textarea
+                id="assessment_remarks"
+                name="assessment_remarks"
+                placeholder="Enter site observations and technical remarks..."
+            ></textarea>
+
+
+            <button type="submit">
+                Save Feasibility Assessment
+            </button>
+
+        </form>
+
+        <a
+            href="{{ url_for('solarflow') }}"
+            class="back-link"
+        >
+            ← Back to SolarFlow Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

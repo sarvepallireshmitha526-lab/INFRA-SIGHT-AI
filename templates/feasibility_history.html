@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feasibility History | INFRA SIGHT AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #081426;
+            color: #eaf2ff;
+        }
+
+        .container {
+            max-width: 1450px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #55b8ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #a9bad0;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .top-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .top-links a {
+            text-decoration: none;
+            color: white;
+            background: #1769aa;
+            padding: 11px 17px;
+            border-radius: 7px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: #10223b;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1550px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #29415e;
+            white-space: nowrap;
+        }
+
+        th {
+            color: #55b8ff;
+            background: #142b48;
+        }
+
+        tr:hover {
+            background: #19314e;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 6px;
+            background: #21466b;
+            color: #d9efff;
+        }
+
+        .report-link {
+            display: inline-block;
+            text-decoration: none;
+            background: #087f75;
+            color: white;
+            padding: 9px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .report-link:hover {
+            background: #0aa394;
+        }
+
+        .empty, .error {
+            padding: 20px;
+            background: #10223b;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .error {
+            color: #ff9999;
+        }
+
+        .remarks {
+            white-space: normal;
+            min-width: 200px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Technical Feasibility History</h1>
+
+    <p class="subtitle">
+        INFRA SIGHT AI | SolarFlow
+        <br>
+        Review previously submitted technical assessments
+        and open individual assessment reports.
+    </p>
+
+    <div class="top-links">
+
+        <a href="{{ url_for('technical_feasibility') }}">
+            New Assessment
+        </a>
+
+        <a href="{{ url_for('solarflow') }}">
+            Back to SolarFlow
+        </a>
+
+    </div>
+
+    {% if error_message %}
+
+        <div class="error">
+            {{ error_message }}
+        </div>
+
+    {% elif assessments %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Assessment ID</th>
+                        <th>Project ID</th>
+                        <th>Project Name</th>
+                        <th>District</th>
+                        <th>Area (Acres)</th>
+                        <th>Suitability</th>
+                        <th>Shading</th>
+                        <th>Site Condition</th>
+                        <th>Generation (MWh)</th>
+                        <th>Result</th>
+                        <th>Assessor</th>
+                        <th>Assessment Date</th>
+                        <th>Remarks</th>
+                        <th>Report</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in assessments %}
+
+                    <tr>
+
+                        <td>{{ item.assessment_id }}</td>
+
+                        <td>{{ item.project_id }}</td>
+
+                        <td>{{ item.project_name }}</td>
+
+                        <td>{{ item.district }}</td>
+
+                        <td>{{ item.available_area_acres }}</td>
+
+                        <td>{{ item.site_suitability }}</td>
+
+                        <td>{{ item.shading_level }}</td>
+
+                        <td>{{ item.site_condition }}</td>
+
+                        <td>{{ item.estimated_generation_mwh }}</td>
+
+                        <td>
+                            <span class="status">
+                                {{ item.assessment_status }}
+                            </span>
+                        </td>
+
+                        <td>{{ item.assessor_name }}</td>
+
+                        <td>
+                            {{ item.assessed_at.strftime('%d-%m-%Y %H:%M') if item.assessed_at else '-' }}
+                        </td>
+
+                        <td class="remarks">
+                            {{ item.assessment_remarks or '-' }}
+                        </td>
+
+                        <td>
+                            <a
+                                class="report-link"
+                                href="{{ url_for(
+                                    'assessment_report',
+                                    assessment_id=item.assessment_id
+                                ) }}"
+                                target="_blank"
+                            >
+                                View Report
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+            No technical feasibility assessments have been recorded yet.
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

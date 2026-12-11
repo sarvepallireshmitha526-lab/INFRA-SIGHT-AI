@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Installation History | INFRA SIGHT AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .history-container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .history-card {
+            background: #ffffff;
+            padding: 22px;
+            margin: 20px 0;
+            border-radius: 12px;
+            border: 1px solid #dddddd;
+        }
+
+        .history-card h2 {
+            margin-top: 0;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .detail-item {
+            padding: 12px;
+            background: #f4f7fa;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-item strong {
+            display: block;
+            margin-bottom: 6px;
+            color: #34495e;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 14px;
+            background: #e3e8ee;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #16a085;
+            border-radius: 10px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #e8f0fe;
+            color: #174ea6;
+            font-weight: bold;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-hold {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .empty-message {
+            padding: 25px;
+            background: #f4f7fa;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .action-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="history-container">
+
+        <h1>Solar Installation History</h1>
+
+        <p>
+            View and monitor installation records
+            associated with registered solar projects.
+        </p>
+
+
+        <div class="action-links">
+
+            <a href="{{ url_for('solar_installation') }}">
+                Add New Installation
+            </a>
+
+            <a href="{{ url_for('home') }}">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+
+        {% if error_message %}
+
+            <div class="error-message">
+                {{ error_message }}
+            </div>
+
+        {% endif %}
+
+
+        {% if installations %}
+
+            <h2>
+                Total Installation Records:
+                {{ installations|length }}
+            </h2>
+
+
+            {% for item in installations %}
+
+                <section class="history-card">
+
+                    <h2>
+                        {{ item.project_name }}
+                    </h2>
+
+                    <p>
+                        Installation ID:
+                        {{ item.installation_id }}
+                    </p>
+
+
+                    <p>
+
+                        <span class="status
+                            {% if item.installation_status == 'Completed' %}
+                                status-completed
+                            {% elif item.installation_status == 'On Hold' %}
+                                status-hold
+                            {% elif item.installation_status == 'Cancelled' %}
+                                status-cancelled
+                            {% endif %}
+                        ">
+
+                            {{ item.installation_status }}
+
+                        </span>
+
+                    </p>
+
+
+                    <div class="details-grid">
+
+
+                        <div class="detail-item">
+
+                            <strong>Project Location</strong>
+
+                            {{ item.district }},
+                            {{ item.state }}
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <strong>Project Capacity</strong>
+
+                            {{ item.capacity_mw }} MW
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <strong>Contractor</strong>
+
+                            {{ item.contractor_name }}
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <strong>Contractor Contact</strong>
+
+                            {{ item.contractor_contact or 'Not provided' }}
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <strong>Installation Start</strong>
+
+                            {{ item.installation_start_date }}
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <strong>Expected Completion</strong>
+
+                            {{ item.expected_completion_date or 'Not specified' }}
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <strong>Actual Completion</strong>
+
+                            {{ item.actual_completion_date or 'Not completed / not recorded' }}
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <strong>Installed Capacity</strong>
+
+                            {{ item.installed_capacity_mw }} MW
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <strong>Recorded By</strong>
+
+                            {{ item.recorded_by }}
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <strong>Record Created</strong>
+
+                            {{ item.created_at }}
+
+                        </div>
+
+
+                    </div>
+
+
+                    <h3>Installation Progress</h3>
+
+                    <strong>
+                        {{ item.progress_percentage }}%
+                    </strong>
+
+                    <div class="progress-track">
+
+                        <div class="progress-fill"
+                             style="width: {{ item.progress_percentage }}%;">
+                        </div>
+
+                    </div>
+
+
+                    <h3>Equipment Details</h3>
+
+                    <p>
+                        {{ item.equipment_details or 'No equipment details recorded.' }}
+                    </p>
+
+
+                    <h3>Installation Remarks</h3>
+
+                    <p>
+                        {{ item.installation_remarks or 'No remarks recorded.' }}
+                    </p>
+
+                </section>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            {% if not error_message %}
+
+                <div class="empty-message">
+
+                    <h2>No Installation Records Found</h2>
+
+                    <p>
+                        Installation records will appear here
+                        after they are registered.
+                    </p>
+
+                    <a href="{{ url_for('solar_installation') }}">
+                        Register an Installation
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        {% endif %}
+
+    </main>
+
+</body>
+
+</html>

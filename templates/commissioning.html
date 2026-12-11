@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Commissioning | INFRA SIGHT AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <section class="page-header">
+            <h1>Solar Commissioning Management</h1>
+            <p>
+                Record commissioning, grid synchronization,
+                performance testing and safety clearance.
+            </p>
+        </section>
+
+        <section class="form-section">
+
+            <form action="{{ url_for('solar_commissioning') }}"
+                  method="POST">
+
+                <h2>Project Information</h2>
+
+                <div class="form-group">
+                    <label for="project_id">Solar Project</label>
+
+                    <select name="project_id" id="project_id" required>
+                        <option value="">Select Project</option>
+
+                        {% for project in projects %}
+                        <option value="{{ project.project_id }}">
+                            {{ project.project_name }}
+                            ({{ project.project_id }})
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="installation_id">
+                        Installation Record
+                    </label>
+
+                    <select name="installation_id"
+                            id="installation_id"
+                            required>
+
+                        <option value="">Select Installation</option>
+
+                        {% for installation in installations %}
+                        <option
+                            value="{{ installation.installation_id }}"
+                            data-project="{{ installation.project_id }}">
+
+                            Installation #{{ installation.installation_id }}
+                            — {{ installation.installation_status }}
+
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <h2>Commissioning Details</h2>
+
+                <div class="form-group">
+                    <label for="commissioning_date">
+                        Commissioning Date
+                    </label>
+
+                    <input type="date"
+                           id="commissioning_date"
+                           name="commissioning_date"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="commissioning_engineer">
+                        Commissioning Engineer
+                    </label>
+
+                    <input type="text"
+                           id="commissioning_engineer"
+                           name="commissioning_engineer"
+                           placeholder="Enter engineer name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="installed_capacity_mw">
+                        Installed Capacity (MW)
+                    </label>
+
+                    <input type="number"
+                           id="installed_capacity_mw"
+                           name="installed_capacity_mw"
+                           min="0.01"
+                           step="0.01"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="operational_capacity_mw">
+                        Operational Capacity (MW)
+                    </label>
+
+                    <input type="number"
+                           id="operational_capacity_mw"
+                           name="operational_capacity_mw"
+                           min="0"
+                           step="0.01"
+                           value="0"
+                           required>
+                </div>
+
+                <h2>Technical Verification</h2>
+
+                <div class="form-group">
+                    <label for="grid_synchronization">
+                        Grid Synchronization
+                    </label>
+
+                    <select id="grid_synchronization"
+                            name="grid_synchronization"
+                            required>
+
+                        <option value="">Select Status</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Failed">Failed</option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="performance_test">
+                        Performance Test
+                    </label>
+
+                    <select id="performance_test"
+                            name="performance_test"
+                            required>
+
+                        <option value="">Select Result</option>
+                        <option value="Passed">Passed</option>
+                        <option value="Failed">Failed</option>
+                        <option value="Needs Review">Needs Review</option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="safety_clearance">
+                        Safety Clearance
+                    </label>
+
+                    <select id="safety_clearance"
+                            name="safety_clearance"
+                            required>
+
+                        <option value="">Select Clearance</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Rejected">Rejected</option>
+
+                    </select>
+                </div>
+
+                <h2>Commissioning Status</h2>
+
+                <div class="form-group">
+                    <label for="commissioning_status">
+                        Overall Status
+                    </label>
+
+                    <select id="commissioning_status"
+                            name="commissioning_status"
+                            required>
+
+                        <option value="Pending">Pending</option>
+                        <option value="Under Testing">Under Testing</option>
+                        <option value="Commissioned">Commissioned</option>
+                        <option value="Failed">Failed</option>
+                        <option value="Needs Review">Needs Review</option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="commissioning_remarks">
+                        Commissioning Remarks
+                    </label>
+
+                    <textarea id="commissioning_remarks"
+                              name="commissioning_remarks"
+                              rows="4"
+                              placeholder="Enter technical observations or remarks"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="recorded_by">Recorded By</label>
+
+                    <input type="text"
+                           id="recorded_by"
+                           name="recorded_by"
+                           placeholder="Enter your name"
+                           required>
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit">
+                        Submit Commissioning Record
+                    </button>
+
+                    <a href="{{ url_for('solarflow') }}">
+                        Back to SolarFlow
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script>
+        const projectSelect =
+            document.getElementById("project_id");
+
+        const installationSelect =
+            document.getElementById("installation_id");
+
+        projectSelect.addEventListener("change", function () {
+
+            const selectedProject = this.value;
+
+            installationSelect.value = "";
+
+            Array.from(installationSelect.options).forEach(option => {
+
+                if (option.value === "") {
+                    option.hidden = false;
+                    return;
+                }
+
+                option.hidden =
+                    option.dataset.project !== selectedProject;
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

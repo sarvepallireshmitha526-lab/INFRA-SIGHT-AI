@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Grid Connectivity Assessment | INFRA SIGHT AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #071426;
+            color: #eaf2ff;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #10233d;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid #243d5c;
+        }
+
+        h1 {
+            color: #62c5ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #a9bdd4;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .section {
+            margin-top: 28px;
+        }
+
+        .section h2 {
+            font-size: 19px;
+            color: #62c5ff;
+            border-bottom: 1px solid #34516f;
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #d9e8f8;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            background: #091a2e;
+            border: 1px solid #34516f;
+            border-radius: 7px;
+            color: white;
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #62c5ff;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .message {
+            padding: 13px;
+            border-radius: 7px;
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+
+        .success {
+            background: #123c32;
+            color: #7ff0c1;
+            border: 1px solid #267c60;
+        }
+
+        .error {
+            background: #4a2028;
+            color: #ffb8c1;
+            border: 1px solid #9c4655;
+        }
+
+        .note {
+            background: #182f49;
+            border-left: 4px solid #62c5ff;
+            padding: 14px;
+            margin-top: 25px;
+            border-radius: 5px;
+            color: #bdd1e7;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background: #1686c9;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #0870ad;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .navigation a {
+            color: #79ceff;
+            text-decoration: none;
+        }
+
+        .navigation a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Grid Connectivity Assessment</h1>
+
+    <p class="subtitle">
+        INFRA SIGHT AI | SolarFlow Infrastructure Management
+        <br>
+        Record and evaluate proposed solar project grid connection details.
+    </p>
+
+    {% if success_message %}
+        <div class="message success">
+            {{ success_message }}
+        </div>
+    {% endif %}
+
+    {% if error_message %}
+        <div class="message error">
+            {{ error_message }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+
+        <div class="section">
+
+            <h2>1. Project Information</h2>
+
+            <div class="form-group">
+
+                <label for="project_id">
+                    Select Solar Project *
+                </label>
+
+                <select
+                    id="project_id"
+                    name="project_id"
+                    required
+                >
+
+                    <option value="">Select a project</option>
+
+                    {% for project in projects %}
+
+                        <option value="{{ project.project_id }}"
+                            {% if request.form.get('project_id') == project.project_id|string %}
+                                selected
+                            {% endif %}
+                        >
+
+                            {{ project.project_name }}
+                            — {{ project.district }}
+                            ({{ project.capacity_mw }} MW)
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="section">
+
+            <h2>2. Substation Information</h2>
+
+            <div class="form-group">
+
+                <label for="nearest_substation">
+                    Nearest Grid Substation *
+                </label>
+
+                <input
+                    type="text"
+                    id="nearest_substation"
+                    name="nearest_substation"
+                    placeholder="Enter substation name"
+                    value="{{ request.form.get('nearest_substation', '') }}"
+                    maxlength="200"
+                    required
+                >
+
+            </div>
+
+            <div class="grid">
+
+                <div class="form-group">
+
+                    <label for="substation_voltage_kv">
+                        Substation Voltage (kV) *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="substation_voltage_kv"
+                        name="substation_voltage_kv"
+                        min="0.01"
+                        step="0.01"
+                        value="{{ request.form.get('substation_voltage_kv', '') }}"
+                        placeholder="Example: 132"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="connection_voltage_kv">
+                        Proposed Connection Voltage (kV) *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="connection_voltage_kv"
+                        name="connection_voltage_kv"
+                        min="0.01"
+                        step="0.01"
+                        value="{{ request.form.get('connection_voltage_kv', '') }}"
+                        placeholder="Example: 33"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="distance_km">
+                    Distance to Substation (km) *
+                </label>
+
+                <input
+                    type="number"
+                    id="distance_km"
+                    name="distance_km"
+                    min="0"
+                    step="0.01"
+                    value="{{ request.form.get('distance_km', '') }}"
+                    placeholder="Example: 5.5"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="section">
+
+            <h2>3. Grid Infrastructure Information</h2>
+
+            <div class="grid">
+
+                <div class="form-group">
+
+                    <label for="grid_operator">
+                        Grid Operator *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="grid_operator"
+                        name="grid_operator"
+                        placeholder="Enter grid operator"
+                        value="{{ request.form.get('grid_operator', '') }}"
+                        maxlength="200"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="available_capacity_mw">
+                        Available Grid Capacity (MW) *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="available_capacity_mw"
+                        name="available_capacity_mw"
+                        min="0"
+                        step="0.01"
+                        value="{{ request.form.get('available_capacity_mw', '') }}"
+                        placeholder="Example: 30"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="connection_type">
+                    Grid Connection Type *
+                </label>
+
+                <select
+                    id="connection_type"
+                    name="connection_type"
+                    required
+                >
+
+                    <option value="">Select connection type</option>
+
+                    {% for item in allowed_connection_types %}
+
+                        <option value="{{ item }}"
+                            {% if request.form.get('connection_type') == item %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ item }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="section">
+
+            <h2>4. Connectivity Assessment Decision</h2>
+
+            <div class="form-group">
+
+                <label for="assessment_status">
+                    Assessment Result *
+                </label>
+
+                <select
+                    id="assessment_status"
+                    name="assessment_status"
+                    required
+                >
+
+                    <option value="">Select assessment result</option>
+
+                    {% for item in allowed_statuses %}
+
+                        <option value="{{ item }}"
+                            {% if request.form.get('assessment_status') == item %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ item }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="assessor_name">
+                    Assessor Name *
+                </label>
+
+                <input
+                    type="text"
+                    id="assessor_name"
+                    name="assessor_name"
+                    placeholder="Enter assessor name"
+                    value="{{ request.form.get('assessor_name', '') }}"
+                    maxlength="150"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="assessment_remarks">
+                    Assessment Remarks
+                </label>
+
+                <textarea
+                    id="assessment_remarks"
+                    name="assessment_remarks"
+                    placeholder="Enter grid connectivity observations..."
+                >{{ request.form.get('assessment_remarks', '') }}</textarea>
+
+            </div>
+
+        </div>
+
+
+        <div class="note">
+
+            <strong>Assessment Note:</strong>
+
+            This module records user-provided grid infrastructure
+            information and assessment decisions. Voltage compatibility,
+            available capacity, connection distance and feasibility
+            require verification with the relevant grid operator.
+            This form does not independently verify grid availability.
+
+        </div>
+
+
+        <button type="submit" class="submit-btn">
+            Save Grid Connectivity Assessment
+        </button>
+
+    </form>
+
+
+    <div class="navigation">
+
+        <a href="{{ url_for('solarflow') }}">
+            ← Back to SolarFlow Dashboard
+        </a>
+
+        <a href="{{ url_for('grid_connectivity_history') }}">
+            View Assessment History →
+        </a>
+
+        <a href="{{ url_for('technical_feasibility') }}">
+            Technical Feasibility →
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

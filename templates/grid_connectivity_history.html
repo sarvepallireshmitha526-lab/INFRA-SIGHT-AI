@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Grid Connectivity History | INFRA SIGHT AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #071426;
+            color: #eaf2ff;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: #10233d;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid #243d5c;
+        }
+
+        h1 {
+            color: #62c5ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #a9bdd4;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .summary {
+            background: #182f49;
+            border: 1px solid #34516f;
+            border-radius: 9px;
+            padding: 18px;
+            margin-bottom: 25px;
+        }
+
+        .summary strong {
+            color: #62c5ff;
+            font-size: 24px;
+            display: block;
+            margin-top: 6px;
+        }
+
+        .message {
+            padding: 13px;
+            border-radius: 7px;
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+
+        .error {
+            background: #4a2028;
+            color: #ffb8c1;
+            border: 1px solid #9c4655;
+        }
+
+        .empty {
+            background: #182f49;
+            border: 1px solid #34516f;
+            border-radius: 8px;
+            padding: 25px;
+            color: #bdd1e7;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .assessment {
+            background: #091a2e;
+            border: 1px solid #34516f;
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .assessment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #34516f;
+            padding-bottom: 15px;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            color: #62c5ff;
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .project-meta {
+            color: #a9bdd4;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-feasible {
+            background: #123c32;
+            color: #7ff0c1;
+        }
+
+        .status-not-feasible {
+            background: #4a2028;
+            color: #ffb8c1;
+        }
+
+        .status-pending {
+            background: #493b1b;
+            color: #ffdb8a;
+        }
+
+        .status-review {
+            background: #263b59;
+            color: #9ed7ff;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .detail {
+            background: #10233d;
+            border-radius: 7px;
+            padding: 13px;
+            min-width: 0;
+        }
+
+        .detail-label {
+            color: #91aac5;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .detail-value {
+            color: #eaf2ff;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .remarks {
+            margin-top: 16px;
+            padding: 14px;
+            background: #182f49;
+            border-left: 4px solid #62c5ff;
+            border-radius: 5px;
+            line-height: 1.6;
+            color: #c8d9eb;
+            font-size: 13px;
+        }
+
+        .remarks strong {
+            color: #62c5ff;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .navigation a {
+            color: #79ceff;
+            text-decoration: none;
+        }
+
+        .navigation a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .assessment {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Grid Connectivity History</h1>
+
+    <p class="subtitle">
+        INFRA SIGHT AI | SolarFlow Infrastructure Management
+        <br>
+        Review previously recorded grid connectivity assessments.
+        Records are displayed with the newest assessment first.
+    </p>
+
+
+    {% if error_message %}
+
+        <div class="message error">
+            {{ error_message }}
+        </div>
+
+    {% endif %}
+
+
+    <div class="summary">
+
+        Total Recorded Assessments
+
+        <strong>{{ assessments|length }}</strong>
+
+    </div>
+
+
+    {% if assessments %}
+
+        {% for item in assessments %}
+
+            <div class="assessment">
+
+                <div class="assessment-header">
+
+                    <div>
+
+                        <h2>
+                            {{ item.project_name }}
+                        </h2>
+
+                        <div class="project-meta">
+
+                            Project ID: {{ item.project_id }}
+                            <br>
+
+                            Assessment ID:
+                            {{ item.connectivity_assessment_id }}
+                            <br>
+
+                            District: {{ item.district }}
+                            <br>
+
+                            Project Capacity:
+                            {{ item.capacity_mw }} MW
+
+                        </div>
+
+                    </div>
+
+
+                    {% if item.assessment_status == "Feasible" %}
+
+                        <span class="status status-feasible">
+                            Feasible
+                        </span>
+
+                    {% elif item.assessment_status == "Not Feasible" %}
+
+                        <span class="status status-not-feasible">
+                            Not Feasible
+                        </span>
+
+                    {% elif item.assessment_status == "Pending" %}
+
+                        <span class="status status-pending">
+                            Pending
+                        </span>
+
+                    {% else %}
+
+                        <span class="status status-review">
+                            Needs Review
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="details-grid">
+
+                    <div class="detail">
+
+                        <div class="detail-label">
+                            Nearest Substation
+                        </div>
+
+                        <div class="detail-value">
+                            {{ item.nearest_substation }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <div class="detail-label">
+                            Grid Operator
+                        </div>
+
+                        <div class="detail-value">
+                            {{ item.grid_operator }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <div class="detail-label">
+                            Substation Voltage
+                        </div>
+
+                        <div class="detail-value">
+                            {{ item.substation_voltage_kv }} kV
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <div class="detail-label">
+                            Proposed Connection Voltage
+                        </div>
+
+                        <div class="detail-value">
+                            {{ item.connection_voltage_kv }} kV
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <div class="detail-label">
+                            Distance to Substation
+                        </div>
+
+                        <div class="detail-value">
+                            {{ item.distance_km }} km
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <div class="detail-label">
+                            Available Grid Capacity
+                        </div>
+
+                        <div class="detail-value">
+                            {{ item.available_capacity_mw }} MW
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <div class="detail-label">
+                            Connection Type
+                        </div>
+
+                        <div class="detail-value">
+                            {{ item.connection_type }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <div class="detail-label">
+                            Assessor
+                        </div>
+
+                        <div class="detail-value">
+                            {{ item.assessor_name }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail">
+
+                        <div class="detail-label">
+                            Assessment Date
+                        </div>
+
+                        <div class="detail-value">
+                            {{ item.assessed_at }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {% if item.assessment_remarks %}
+
+                    <div class="remarks">
+
+                        <strong>Assessment Remarks:</strong>
+
+                        <br>
+
+                        {{ item.assessment_remarks }}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+
+            <h2>No Grid Assessments Found</h2>
+
+            <p>
+                No grid connectivity assessments have been recorded yet.
+                Create your first assessment to see it displayed here.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <div class="navigation">
+
+        <a href="{{ url_for('grid_connectivity') }}">
+            ← Back to Grid Connectivity Form
+        </a>
+
+        <a href="{{ url_for('solarflow') }}">
+            SolarFlow Dashboard
+        </a>
+
+        <a href="{{ url_for('feasibility_history') }}">
+            Technical Feasibility History
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

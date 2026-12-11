@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Application Status | INFRA SIGHT AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background: #071426;
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #10243d;
+            border: 1px solid #254362;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #55c4ff;
+            margin-bottom: 10px;
+        }
+
+        .project-info {
+            margin: 25px 0;
+            padding: 18px;
+            background: #0a1b30;
+            border-radius: 8px;
+        }
+
+        .project-info p {
+            margin: 10px 0;
+        }
+
+        label {
+            display: block;
+            margin: 20px 0 8px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border-radius: 6px;
+            border: 1px solid #42617f;
+            background: #071426;
+            color: white;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #087fbd;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #069cdb;
+        }
+
+        .success {
+            padding: 12px;
+            margin: 20px 0;
+            background: #164b37;
+            color: #a7f3d0;
+            border-radius: 6px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #55c4ff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Application Status Management</h1>
+
+        <p>INFRA SIGHT AI — SolarFlow</p>
+
+        <div class="project-info">
+
+            <h3>Project Information</h3>
+
+            <p>
+                <strong>Project ID:</strong>
+                {{ project.project_id }}
+            </p>
+
+            <p>
+                <strong>Project Name:</strong>
+                {{ project.project_name }}
+            </p>
+
+            <p>
+                <strong>Applicant:</strong>
+                {{ project.applicant_name }}
+            </p>
+
+            <p>
+                <strong>Current Status:</strong>
+                {{ project.application_status }}
+            </p>
+
+        </div>
+
+        {% if success_message %}
+
+            <div class="success">
+                {{ success_message }}
+            </div>
+
+        {% endif %}
+
+        <form method="POST">
+
+            <label for="application_status">
+                Update Application Status
+            </label>
+
+            <select
+                name="application_status"
+                id="application_status"
+                required
+            >
+
+                {% for status in allowed_statuses %}
+
+                    <option
+                        value="{{ status }}"
+                        {% if status == project.application_status %}
+                            selected
+                        {% endif %}
+                    >
+                        {{ status }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">
+                Update Application Status
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('solarflow') }}" class="back-link">
+            ← Back to SolarFlow Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

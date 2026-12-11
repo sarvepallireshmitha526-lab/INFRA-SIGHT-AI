@@ -1,0 +1,397 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>INFRA SIGHT AI | Command Center</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">IS</div>
+            <div>
+                <h2>INFRA SIGHT</h2>
+                <p>INTELLIGENCE PLATFORM</p>
+            </div>
+        </div>
+
+        <div class="nav-heading">WORKSPACE</div>
+
+        <nav>
+            <a href="{{ url_for('home') }}" class="nav-link active">⌂ Dashboard</a>
+
+            <a href="{{ url_for('solarflow') }}" class="nav-link">
+                ▦ SolarFlow
+            </a>
+
+            <a href="{{ url_for('solar_impact') }}" class="nav-link">
+                ◎ Solar Impact
+            </a>
+
+            <a href="{{ url_for('research_locations') }}" class="nav-link">
+                ⌖ Research Locations
+            </a>
+
+            <a href="{{ url_for('environmental_studies') }}" class="nav-link">
+                ◈ Environmental Studies
+            </a>
+        </nav>
+
+        <div class="nav-heading secondary-heading">SYSTEM</div>
+
+        <nav>
+            <a href="#overview" class="nav-link">▤ Platform Overview</a>
+            <a href="#reports" class="nav-link">▧ Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-indicator">
+                <span class="status-dot"></span>
+                <span id="system-status">Checking system...</span>
+            </div>
+            <p>DEVELOPMENT VERSION 0.2</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar" id="dashboard">
+
+            <div>
+                <p class="eyebrow">INFRASTRUCTURE INTELLIGENCE / HOME</p>
+                <h1>Command Center</h1>
+                <p class="subtitle">
+                    Solar infrastructure management and geospatial intelligence.
+                </p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-panel">
+                    <span>LOCAL DATE</span>
+                    <strong id="current-date">Loading...</strong>
+                </div>
+                <div class="profile-icon">IS</div>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="hero">
+
+            <div class="hero-content">
+                <span class="hero-label">INTEGRATED SOLAR INTELLIGENCE</span>
+
+                <h2>Observe. Analyse. Manage.</h2>
+
+                <p>
+                    A unified research and management environment for
+                    solar infrastructure, geographical intelligence
+                    and environmental observations.
+                </p>
+
+                <a href="{{ url_for('solarflow') }}" class="primary-button">
+                    Explore Platform →
+                </a>
+            </div>
+
+            <div class="hero-graphic">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="planet">☀</div>
+                <span class="orbit-label">SOLAR SYSTEMS</span>
+            </div>
+
+        </section>
+
+
+        <!-- PLATFORM MODULES -->
+        <section class="section" id="overview">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">CORE PLATFORMS</p>
+                    <h2>Intelligence Modules</h2>
+                </div>
+                <span class="section-tag">04 MODULES</span>
+            </div>
+
+
+            <div class="module-grid">
+
+                <!-- MODULE 01 -->
+                <article class="module-card solarflow">
+
+                    <div class="module-top">
+                        <span class="module-number">MODULE 01</span>
+                        <span class="module-icon">▦</span>
+                    </div>
+
+                    <h3>SolarFlow</h3>
+
+                    <p class="module-description">
+                        Solar infrastructure workflow and project management.
+                    </p>
+
+                    <div class="module-features">
+                        <span>Application Management</span>
+                        <span>Technical Feasibility</span>
+                        <span>Grid Connectivity</span>
+                        <span>Installation Tracking</span>
+                    </div>
+
+                    <a href="{{ url_for('solarflow') }}" class="module-link">
+                        Explore SolarFlow →
+                    </a>
+
+                </article>
+
+
+                <!-- MODULE 02 -->
+                <article class="module-card solarimpact">
+
+                    <div class="module-top">
+                        <span class="module-number">MODULE 02</span>
+                        <span class="module-icon">◎</span>
+                    </div>
+
+                    <h3>Solar Impact</h3>
+
+                    <p class="module-description">
+                        Geospatial research and environmental intelligence.
+                    </p>
+
+                    <div class="module-features">
+                        <span>Satellite Imagery</span>
+                        <span>Land Use Analysis</span>
+                        <span>Vegetation Monitoring</span>
+                        <span>Water Body Observation</span>
+                    </div>
+
+                    <a href="{{ url_for('solar_impact') }}" class="module-link">
+                        Explore Solar Impact →
+                    </a>
+
+                </article>
+
+
+                <!-- MODULE 03 -->
+                <article class="module-card">
+
+                    <div class="module-top">
+                        <span class="module-number">MODULE 03</span>
+                        <span class="module-icon">⌖</span>
+                    </div>
+
+                    <h3>Research Locations</h3>
+
+                    <p class="module-description">
+                        Geographical reference areas and registered
+                        solar infrastructure research locations.
+                    </p>
+
+                    <div class="module-features">
+                        <span>Regional Research</span>
+                        <span>Telangana</span>
+                        <span>Tamil Nadu</span>
+                        <span>Interactive Research Map</span>
+                    </div>
+
+                    <a href="{{ url_for('research_locations') }}" class="module-link">
+                        Explore Research Locations →
+                    </a>
+
+                </article>
+
+
+                <!-- MODULE 04 -->
+                <article class="module-card">
+
+                    <div class="module-top">
+                        <span class="module-number">MODULE 04</span>
+                        <span class="module-icon">◈</span>
+                    </div>
+
+                    <h3>Environmental Studies</h3>
+
+                    <p class="module-description">
+                        Environmental research framework using
+                        Earth observation and geospatial indicators.
+                    </p>
+
+                    <div class="module-features">
+                        <span>Land Use and Land Cover</span>
+                        <span>Vegetation Monitoring</span>
+                        <span>Environmental Assessment</span>
+                        <span>Terrain Analysis</span>
+                    </div>
+
+                    <a href="{{ url_for('environmental_studies') }}" class="module-link">
+                        Explore Environmental Studies →
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- PLATFORM OVERVIEW -->
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PLATFORM MONITORING</p>
+                    <h2>Research Overview</h2>
+                </div>
+                <span class="demo-tag">INITIAL SCOPE</span>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span class="stat-label">CORE MODULES</span>
+                    <h3>04</h3>
+                    <p>Integrated platform sections</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">STUDY REGIONS</span>
+                    <h3>02</h3>
+                    <p>Telangana and Tamil Nadu</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">RESEARCH AREAS</span>
+                    <h3>05</h3>
+                    <p>Initial geographical scope</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">ENVIRONMENTAL THEMES</span>
+                    <h3>04</h3>
+                    <p>Planned research themes</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESEARCH LOCATIONS -->
+        <section class="section" id="locations">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">GEOGRAPHICAL RESEARCH</p>
+                    <h2>Initial Research Areas</h2>
+                </div>
+                <span class="section-tag">SOUTH INDIA</span>
+            </div>
+
+            <div class="location-grid">
+
+                <div class="location-card">
+                    <span class="location-pin">⌖</span>
+                    <div>
+                        <h3>Hyderabad</h3>
+                        <p>Telangana</p>
+                    </div>
+                </div>
+
+                <div class="location-card">
+                    <span class="location-pin">⌖</span>
+                    <div>
+                        <h3>Mahabubnagar</h3>
+                        <p>Telangana</p>
+                    </div>
+                </div>
+
+                <div class="location-card">
+                    <span class="location-pin">⌖</span>
+                    <div>
+                        <h3>Ramagundam</h3>
+                        <p>Telangana · Initial case study</p>
+                    </div>
+                </div>
+
+                <div class="location-card">
+                    <span class="location-pin">⌖</span>
+                    <div>
+                        <h3>Manair</h3>
+                        <p>Telangana</p>
+                    </div>
+                </div>
+
+                <div class="location-card">
+                    <span class="location-pin">⌖</span>
+                    <div>
+                        <h3>Kamuthi</h3>
+                        <p>Tamil Nadu</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <a href="{{ url_for('research_locations') }}" class="module-link">
+                View Research Location Map →
+            </a>
+
+        </section>
+
+
+        <!-- ENVIRONMENTAL STUDIES -->
+        <section class="section environment-section" id="environment">
+
+            <div>
+                <p class="eyebrow">GEOSPATIAL INTELLIGENCE</p>
+                <h2>Environmental Observation Workspace</h2>
+                <p>
+                    Explore land cover, vegetation, terrain and
+                    environmental research using Earth observation data.
+                </p>
+
+                <a href="{{ url_for('environmental_studies') }}"
+                   class="module-link">
+                    Open Environmental Studies →
+                </a>
+            </div>
+
+            <div class="workspace-status">
+                <span class="status-dot"></span>
+                RESEARCH FRAMEWORK AVAILABLE
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer id="reports">
+            <span>INFRA SIGHT AI</span>
+            <span>Solar Infrastructure & Environmental Intelligence · v0.2</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
+

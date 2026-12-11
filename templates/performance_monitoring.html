@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Solar Performance Monitoring | INFRA SIGHT AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .monitoring-container {
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 { margin-bottom: 8px; }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .full-width { grid-column: 1 / -1; }
+
+        label { font-weight: 600; }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            margin-top: 22px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 6px;
+            background: #087f5b;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover { background: #066849; }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            color: #087f5b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+        }
+
+        .success {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: auto; }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="monitoring-container">
+
+    <h1>Solar Performance Monitoring</h1>
+
+    <p class="subtitle">
+        Record energy generation, plant availability and
+        operational performance of solar installations.
+    </p>
+
+    {% if success_message %}
+        <div class="message success">{{ success_message }}</div>
+    {% endif %}
+
+    {% if error_message %}
+        <div class="message error">{{ error_message }}</div>
+    {% endif %}
+
+    <form method="POST">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="project_id">Solar Project</label>
+
+                <select id="project_id" name="project_id" required>
+                    <option value="">Select Project</option>
+
+                    {% for project in projects %}
+                        <option value="{{ project.project_id }}">
+                            {{ project.project_name }}
+                            (ID: {{ project.project_id }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="installation_id">Installation ID</label>
+
+                <input type="number"
+                       id="installation_id"
+                       name="installation_id"
+                       min="1"
+                       step="1"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="monitoring_date">Monitoring Date</label>
+
+                <input type="date"
+                       id="monitoring_date"
+                       name="monitoring_date"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="energy_generated_mwh">
+                    Energy Generated (MWh)
+                </label>
+
+                <input type="number"
+                       id="energy_generated_mwh"
+                       name="energy_generated_mwh"
+                       min="0"
+                       step="any"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="expected_generation_mwh">
+                    Expected Generation (MWh)
+                </label>
+
+                <input type="number"
+                       id="expected_generation_mwh"
+                       name="expected_generation_mwh"
+                       min="0.01"
+                       step="any"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="performance_ratio">
+                    Performance Ratio (%)
+                </label>
+
+                <input type="number"
+                       id="performance_ratio"
+                       name="performance_ratio"
+                       min="0"
+                       step="any"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="plant_availability">
+                    Plant Availability (%)
+                </label>
+
+                <input type="number"
+                       id="plant_availability"
+                       name="plant_availability"
+                       min="0"
+                       max="100"
+                       step="any"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="monitoring_status">Monitoring Status</label>
+
+                <select id="monitoring_status"
+                        name="monitoring_status"
+                        required>
+                    <option value="Normal">Normal</option>
+                    <option value="Underperforming">Underperforming</option>
+                    <option value="Critical">Critical</option>
+                    <option value="Needs Review">Needs Review</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="recorded_by">Recorded By</label>
+
+                <input type="text"
+                       id="recorded_by"
+                       name="recorded_by"
+                       maxlength="150"
+                       required>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="performance_remarks">
+                    Performance Remarks
+                </label>
+
+                <textarea id="performance_remarks"
+                          name="performance_remarks"
+                          placeholder="Enter observations, issues or performance details..."></textarea>
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Save Performance Record
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('home') }}" class="back-btn">
+        Back to Home
+    </a>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,1060 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Locations | INFRA SIGHT AI</title>
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 30px 30px 260px;
+            background: #081426;
+            color: #e8eef8;
+            font-family: Arial, sans-serif;
+        }
+
+        a {
+            color: #70c5ff;
+            text-decoration: none;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #70c5ff;
+        }
+
+        .notice,
+        .card,
+        .section {
+            background: #111f35;
+            border: 1px solid #263b58;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 22px;
+        }
+
+        .notice {
+            border-left: 4px solid #e5b84b;
+        }
+
+        .locations,
+        .site-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .card p {
+            color: #b9c7d9;
+            line-height: 1.6;
+        }
+
+        .site-card {
+            background: #0c1b30;
+            border: 1px solid #29415e;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .site-card h3 {
+            color: #80d3ff;
+            margin-top: 0;
+        }
+
+        .site-card p {
+            color: #b9c7d9;
+            line-height: 1.6;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #174b3b;
+            color: #8ce0b5;
+            font-size: 12px;
+        }
+
+        .muted {
+            color: #91a4bd;
+            line-height: 1.6;
+        }
+
+        #researchMap {
+            height: 460px;
+            width: 100%;
+            border-radius: 10px;
+            background: #dce5ed;
+            z-index: 1;
+        }
+
+        .map-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 15px;
+            color: #b9c7d9;
+            font-size: 13px;
+        }
+
+        .legend-dot {
+            display: inline-block;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+
+        .city-dot {
+            background: #e5b84b;
+        }
+
+        .plant-dot {
+            background: #36d69a;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th,
+        td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #2a3d57;
+        }
+
+        th {
+            color: #70c5ff;
+        }
+
+        td {
+            color: #c6d3e4;
+        }
+
+        .main-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 230px;
+            height: 100vh;
+            padding: 28px 18px;
+            background: #0c1b30;
+            border-right: 1px solid #263c59;
+            z-index: 1000;
+        }
+
+        .sidebar-brand {
+            color: #80d3ff;
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-subtitle {
+            color: #8193aa;
+            font-size: 11px;
+            margin-bottom: 32px;
+        }
+
+        .sidebar-label {
+            color: #7188a4;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            margin: 20px 10px 12px;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 12px 13px;
+            margin-bottom: 7px;
+            color: #b7c7dc;
+            border-radius: 7px;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: #173b59;
+            color: #80d3ff;
+        }
+
+        @media (max-width: 800px) {
+            body {
+                padding: 15px;
+            }
+
+            .main-sidebar {
+                position: relative;
+                width: auto;
+                height: auto;
+                padding: 18px;
+                margin-bottom: 20px;
+            }
+
+            .sidebar-subtitle {
+                margin-bottom: 15px;
+            }
+
+            .sidebar-label {
+                margin-top: 10px;
+            }
+
+            .sidebar-link {
+                display: inline-block;
+                margin: 3px;
+            }
+
+            #researchMap {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<nav class="main-sidebar" aria-label="Main navigation">
+
+    <div class="sidebar-brand">INFRA SIGHT AI</div>
+
+    <div class="sidebar-subtitle">
+        Solar Infrastructure Intelligence
+    </div>
+
+    <div class="sidebar-label">MAIN PLATFORM</div>
+
+    <a href="{{ url_for('home') }}" class="sidebar-link">
+        ⌂ Dashboard
+    </a>
+
+    <a href="{{ url_for('solarflow') }}" class="sidebar-link">
+        ☀ SolarFlow
+    </a>
+
+    <a href="{{ url_for('solar_impact') }}" class="sidebar-link">
+        ◈ Solar Impact
+    </a>
+
+    <a
+        href="{{ url_for('research_locations') }}"
+        class="sidebar-link active"
+        aria-current="page"
+    >
+        ⌖ Research Locations
+    </a>
+
+    <a
+        href="{{ url_for('environmental_studies') }}"
+        class="sidebar-link"
+    >
+        ♧ Environmental Studies
+    </a>
+
+</nav>
+
+
+<!-- PAGE HEADER -->
+
+<div class="header">
+
+    <a href="{{ url_for('home') }}">
+        ← Back to INFRA SIGHT AI
+    </a>
+
+    <h1>Research Locations</h1>
+
+    <p>
+        Solar Infrastructure and Environmental Intelligence
+    </p>
+
+</div>
+
+
+<!-- RESEARCH NOTICE -->
+
+<div class="notice">
+
+    <strong>Research data notice:</strong>
+
+    Hyderabad and Chennai are city-level reference points.
+    They do not represent verified solar plant coordinates.
+
+    Infrastructure markers are displayed only when valid site
+    coordinates are available in the database.
+
+</div>
+
+
+<!-- REGIONAL RESEARCH AREAS -->
+
+<div class="section">
+
+    <h2>Regional Research Areas</h2>
+
+    <div class="locations">
+
+        {% for place in study_locations %}
+
+        <div class="card">
+
+            <h3>{{ place.name }}, {{ place.state }}</h3>
+
+            <p>{{ place.description }}</p>
+
+            <p>
+                <strong>Research focus:</strong>
+                {{ place.research_focus }}
+            </p>
+
+            <p>
+                <strong>Reference type:</strong>
+                {{ place.reference_type }}
+            </p>
+
+            <p>
+                <strong>Latitude:</strong>
+                {{ place.latitude }}
+            </p>
+
+            <p>
+                <strong>Longitude:</strong>
+                {{ place.longitude }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- RESEARCH MAP -->
+
+<div class="section">
+
+    <h2>Solar Infrastructure Research Map</h2>
+
+    <p class="muted">
+        Yellow markers indicate city-level research references.
+        Green markers indicate solar infrastructure sites with
+        valid database coordinates.
+    </p>
+
+    <div id="researchMap"></div>
+
+    <div class="map-legend">
+
+        <span>
+            <span class="legend-dot city-dot"></span>
+            City research reference
+        </span>
+
+        <span>
+            <span class="legend-dot plant-dot"></span>
+            Solar infrastructure site
+        </span>
+
+    </div>
+
+    <p id="mapStatus" class="muted">
+        Initializing research map...
+    </p>
+
+</div>
+
+
+<!-- INFRASTRUCTURE RECORDS -->
+
+<div class="section">
+
+    <h2>Registered Solar Infrastructure Sites</h2>
+
+    <p class="muted">
+        Records retrieved from the PostgreSQL
+        solar_infrastructure_sites table.
+    </p>
+
+    <div id="siteStatus" class="muted">
+        Loading infrastructure records...
+    </div>
+
+    <div id="siteContainer" class="site-grid"></div>
+
+</div>
+
+
+<!-- SOLARFLOW PROJECTS -->
+
+<div class="section">
+
+    <h2>Registered SolarFlow Projects</h2>
+
+    <p class="muted">
+        These are SolarFlow application records and should not
+        be interpreted as verified operational solar plants.
+    </p>
+
+    {% if error_message %}
+
+        <p>{{ error_message }}</p>
+
+    {% elif projects %}
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Project</th>
+                    <th>Applicant</th>
+                    <th>Type</th>
+                    <th>District</th>
+                    <th>State</th>
+                    <th>Capacity (MW)</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for project in projects %}
+
+                <tr>
+                    <td>{{ project.project_name }}</td>
+                    <td>{{ project.applicant_name }}</td>
+                    <td>{{ project.project_type }}</td>
+                    <td>{{ project.district }}</td>
+                    <td>{{ project.state }}</td>
+                    <td>{{ project.capacity_mw }}</td>
+                    <td>{{ project.application_status }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <p>No SolarFlow projects registered yet.</p>
+
+    {% endif %}
+
+</div>
+
+
+<!-- LEAFLET LIBRARY -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+<!-- RESEARCH LOCATIONS JAVASCRIPT -->
+
+<script>
+
+// =============================================
+// INFRA SIGHT AI - RESEARCH LOCATIONS
+// =============================================
+
+let map = null;
+let cityLayer = null;
+let infrastructureLayer = null;
+
+let markerBounds = [];
+let cityCount = 0;
+
+
+// ---------------------------------------------
+// 1. COORDINATE VALIDATION
+// ---------------------------------------------
+
+function getValidCoordinates(latitudeValue, longitudeValue) {
+
+    if (
+        latitudeValue === null ||
+        longitudeValue === null ||
+        latitudeValue === undefined ||
+        longitudeValue === undefined ||
+        latitudeValue === "" ||
+        longitudeValue === ""
+    ) {
+        return null;
+    }
+
+    const latitude = Number(latitudeValue);
+    const longitude = Number(longitudeValue);
+
+    if (
+        !Number.isFinite(latitude) ||
+        !Number.isFinite(longitude) ||
+        latitude < -90 ||
+        latitude > 90 ||
+        longitude < -180 ||
+        longitude > 180
+    ) {
+        return null;
+    }
+
+    return [latitude, longitude];
+}
+
+
+// ---------------------------------------------
+// 2. SAFE TEXT HANDLING
+// ---------------------------------------------
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+
+    })[character]);
+
+}
+
+
+// ---------------------------------------------
+// 3. LOAD LEAFLET LIBRARY
+// ---------------------------------------------
+
+function loadLeaflet() {
+
+    return new Promise((resolve, reject) => {
+
+        if (window.L) {
+            resolve();
+            return;
+        }
+
+        const script = document.createElement("script");
+
+        script.src =
+            "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js";
+
+        script.onload = () => {
+
+            if (window.L) {
+                resolve();
+            } else {
+                reject(new Error("Leaflet did not initialize."));
+            }
+
+        };
+
+        script.onerror = () => {
+
+            reject(new Error("Unable to load Leaflet library."));
+
+        };
+
+        document.head.appendChild(script);
+
+    });
+
+}
+
+
+// ---------------------------------------------
+// 4. INITIALIZE RESEARCH MAP
+// ---------------------------------------------
+
+async function initializeMap() {
+
+    try {
+
+        await loadLeaflet();
+
+        map = L.map("researchMap").setView(
+            [15.2, 78.5],
+            6
+        );
+
+        const streetMap = L.tileLayer(
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                attribution: "&copy; OpenStreetMap contributors",
+                maxZoom: 19
+            }
+        ).addTo(map);
+
+        cityLayer = L.layerGroup().addTo(map);
+
+        infrastructureLayer = L.layerGroup().addTo(map);
+
+        L.control.layers(
+            {
+                "Street Map": streetMap
+            },
+            {
+                "City Research References": cityLayer,
+                "Solar Infrastructure Sites": infrastructureLayer
+            },
+            {
+                collapsed: false
+            }
+        ).addTo(map);
+
+        L.control.scale({
+            position: "bottomleft",
+            metric: true,
+            imperial: false
+        }).addTo(map);
+
+
+        // CITY RESEARCH REFERENCES
+
+        const locations = {{ study_locations | tojson }};
+
+        locations.forEach(place => {
+
+            const coordinates = getValidCoordinates(
+                place.latitude,
+                place.longitude
+            );
+
+            if (!coordinates) {
+                return;
+            }
+
+            const marker = L.circleMarker(
+                coordinates,
+                {
+                    radius: 9,
+                    color: "#e5b84b",
+                    fillColor: "#e5b84b",
+                    fillOpacity: 0.85,
+                    weight: 2
+                }
+            ).addTo(cityLayer);
+
+            const popup = document.createElement("div");
+
+            const heading = document.createElement("strong");
+
+            heading.textContent =
+                place.name + ", " + place.state;
+
+            const description = document.createElement("p");
+
+            description.textContent =
+                "City-level research reference. " +
+                "This is not a verified solar plant location.";
+
+            popup.appendChild(heading);
+            popup.appendChild(description);
+
+            marker.bindPopup(popup);
+
+            markerBounds.push(coordinates);
+
+            cityCount++;
+
+        });
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Map initialization error:", error);
+
+        document.getElementById("mapStatus").textContent =
+            "Map library unavailable. Infrastructure records will still load.";
+
+        return false;
+
+    }
+
+}
+
+
+// ---------------------------------------------
+// 5. LOAD INFRASTRUCTURE RECORDS
+// ---------------------------------------------
+
+async function loadInfrastructureSites() {
+
+    const siteContainer =
+        document.getElementById("siteContainer");
+
+    const siteStatus =
+        document.getElementById("siteStatus");
+
+    const mapStatus =
+        document.getElementById("mapStatus");
+
+    siteContainer.replaceChildren();
+
+    try {
+
+        const response = await fetch(
+            "/api/solar-infrastructure-sites",
+            {
+                method: "GET",
+
+                headers: {
+                    "Accept": "application/json"
+                },
+
+                cache: "no-store"
+            }
+        );
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Infrastructure API returned HTTP " +
+                response.status
+            );
+
+        }
+
+        const result = await response.json();
+
+        if (
+            result.status !== "success" ||
+            !Array.isArray(result.sites)
+        ) {
+
+            throw new Error(
+                "Invalid infrastructure API response."
+            );
+
+        }
+
+        const sites = result.sites;
+
+        let mappedCount = 0;
+        let unmappedCount = 0;
+        let totalCapacity = 0;
+
+
+        // -------------------------------------
+        // 6. CREATE INFRASTRUCTURE CARDS
+        // -------------------------------------
+
+        sites.forEach(site => {
+
+            const card = document.createElement("div");
+
+            card.className = "site-card";
+
+            const heading = document.createElement("h3");
+
+            heading.textContent =
+                site.site_name || "Unnamed infrastructure site";
+
+            card.appendChild(heading);
+
+
+            const status = document.createElement("span");
+
+            status.className = "status";
+
+            status.textContent =
+                site.operational_status || "Status unavailable";
+
+            card.appendChild(status);
+
+
+            function addDetail(label, value) {
+
+                const paragraph = document.createElement("p");
+
+                const available =
+                    value !== null &&
+                    value !== undefined &&
+                    value !== "";
+
+                paragraph.textContent =
+                    label + ": " +
+                    (available ? value : "Not available");
+
+                card.appendChild(paragraph);
+
+            }
+
+
+            addDetail("Operator", site.operator_name);
+
+            addDetail(
+                "Location",
+                [
+                    site.locality,
+                    site.district,
+                    site.state
+                ].filter(Boolean).join(", ")
+            );
+
+            addDetail(
+                "Capacity",
+                site.capacity_mw !== null &&
+                site.capacity_mw !== undefined
+                    ? site.capacity_mw + " MW"
+                    : "Not available"
+            );
+
+            addDetail("Technology", site.technology_type);
+
+            addDetail("Commissioned", site.commissioned_date);
+
+            addDetail("Verified on", site.verified_on);
+
+            addDetail("Source", site.source_name);
+
+            addDetail("Notes", site.notes);
+
+
+            // CAPACITY CALCULATION
+
+            if (
+                site.capacity_mw !== null &&
+                site.capacity_mw !== undefined &&
+                Number.isFinite(Number(site.capacity_mw))
+            ) {
+
+                totalCapacity += Number(site.capacity_mw);
+
+            }
+
+
+            // OFFICIAL SOURCE LINK
+
+            if (
+                typeof site.source_url === "string" &&
+                site.source_url.startsWith("https://")
+            ) {
+
+                const sourceLink =
+                    document.createElement("a");
+
+                sourceLink.href = site.source_url;
+
+                sourceLink.textContent =
+                    "View official source";
+
+                sourceLink.target = "_blank";
+
+                sourceLink.rel =
+                    "noopener noreferrer";
+
+                card.appendChild(sourceLink);
+
+            }
+
+
+            siteContainer.appendChild(card);
+
+
+            // ---------------------------------
+            // 7. VALIDATE PLANT COORDINATES
+            // ---------------------------------
+
+            const coordinates = getValidCoordinates(
+                site.latitude,
+                site.longitude
+            );
+
+            if (!coordinates || !map) {
+
+                unmappedCount++;
+
+                return;
+
+            }
+
+
+            // ---------------------------------
+            // 8. CREATE PLANT MAP MARKER
+            // ---------------------------------
+
+            const marker = L.circleMarker(
+                coordinates,
+                {
+                    radius: 10,
+                    color: "#36d69a",
+                    fillColor: "#36d69a",
+                    fillOpacity: 0.9,
+                    weight: 2
+                }
+            ).addTo(infrastructureLayer);
+
+
+            const popup = document.createElement("div");
+
+            const title = document.createElement("strong");
+
+            title.textContent =
+                site.site_name || "Solar infrastructure site";
+
+            const details = document.createElement("p");
+
+            details.textContent =
+                "Capacity: " +
+                (site.capacity_mw ?? "Not available") +
+                " MW | Status: " +
+                (site.operational_status || "Not available");
+
+            popup.appendChild(title);
+
+            popup.appendChild(details);
+
+            marker.bindPopup(popup);
+
+            markerBounds.push(coordinates);
+
+            mappedCount++;
+
+        });
+
+
+        // -------------------------------------
+        // 9. DATABASE SUMMARY
+        // -------------------------------------
+
+        siteStatus.textContent =
+            "Records: " + sites.length +
+            " | Total registered capacity: " +
+            totalCapacity.toFixed(2) +
+            " MW | Mapped sites: " +
+            mappedCount +
+            " | Sites awaiting coordinates: " +
+            unmappedCount;
+
+
+        // -------------------------------------
+        // 10. MAP ZOOM
+        // -------------------------------------
+
+        if (map && markerBounds.length > 0) {
+
+            map.fitBounds(
+                markerBounds,
+                {
+                    padding: [40, 40],
+                    maxZoom: 8
+                }
+            );
+
+        }
+
+
+        // -------------------------------------
+        // 11. MAP STATUS
+        // -------------------------------------
+
+        if (!map) {
+
+            mapStatus.textContent =
+                "Map unavailable. Infrastructure records were retrieved successfully.";
+
+        } else if (mappedCount > 0) {
+
+            mapStatus.textContent =
+                "Displaying " + mappedCount +
+                " solar infrastructure site(s) and " +
+                cityCount +
+                " city research reference(s).";
+
+        } else {
+
+            mapStatus.textContent =
+                "No infrastructure sites have verified coordinates. " +
+                cityCount +
+                " city-level research reference(s) are displayed instead. " +
+                unmappedCount +
+                " infrastructure site(s) are awaiting coordinates.";
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Infrastructure loading error:",
+            error
+        );
+
+        siteStatus.textContent =
+            "Unable to load infrastructure records. " +
+            "Please check the API and database connection.";
+
+        mapStatus.textContent =
+            "Infrastructure map data is currently unavailable.";
+
+    }
+
+}
+
+
+// ---------------------------------------------
+// 12. START APPLICATION
+// ---------------------------------------------
+
+async function startResearchPage() {
+
+    // Start database loading independently of map loading.
+
+    const databaseTask = loadInfrastructureSites();
+
+    // Initialize map separately.
+
+    await initializeMap();
+
+    // Wait for database loading to finish.
+
+    await databaseTask;
+
+    // Refresh map size after rendering.
+
+    if (map) {
+
+        setTimeout(() => {
+            map.invalidateSize();
+        }, 300);
+
+    }
+
+}
+
+startResearchPage();
+
+</script>
+
+</body>
+</html>
